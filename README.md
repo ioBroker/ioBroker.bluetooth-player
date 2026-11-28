@@ -239,6 +239,10 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) The package declares Linux as its only operating system (package.json "os"), the tests run on Linux
+
 ### 0.1.2 (2026-11-28)
 
 - (@GermanBluefox) The settings are translated into all languages of ioBroker
