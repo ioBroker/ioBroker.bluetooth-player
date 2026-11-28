@@ -152,8 +152,11 @@ export class TimedPlayout {
         const parts: Buffer[] = [];
         let corrected = false;
         while (frames > 0) {
-            // drop what is completely in the past
-            while (this.queue.length && this.chunkEndUs(this.queue[0]) <= this.cursorUs) {
+            // Drop what is completely in the past. Within continuous audio the chunk timestamps jitter, so the
+            // nominal end of a chunk may lie a few frames before the write position while its last frames are
+            // still to be written: the same tolerance as for late audio applies, or the tail would be cut off.
+            const pastUs = this.cursorUs - (this.inAudio ? SNAP_US : 0);
+            while (this.queue.length && this.chunkEndUs(this.queue[0]) <= pastUs) {
                 const c = this.queue.shift()!;
                 if (c.readFrames === 0) {
                     this.stats.late++;
