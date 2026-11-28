@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "bluetooth-player",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "news": {
+      "0.1.3": {
+        "en": "The package declares Linux as its only operating system (package.json \"os\"), the tests run on Linux",
+        "de": "Das Paket erklärt Linux als einziges Betriebssystem (package.json „os“), die Tests laufen unter Linux",
+        "ru": "Пакет объявляет Linux единственной операционной системой (package.json «os»), тесты запускаются в Linux",
+        "pt": "O pacote declara o Linux como seu único sistema operacional (package.json “os”)",
+        "nl": "Het pakket verklaart Linux als het enige besturingssysteem (package.json „os”), de tests worden uitgevoerd op Linux",
+        "fr": "Le package fait de Linux son seul système d'exploitation (package.json « os »), les tests y sont exécutés",
+        "it": "Il pacchetto dichiara Linux come unico sistema operativo (package.json «os»)",
+        "es": "El paquete declara Linux como su único sistema operativo (package.json «os»), las pruebas se hacen en Linux",
+        "pl": "Pakiet deklaruje Linux jako jedyny system operacyjny (package.json „os”), testy działają na Linuksie",
+        "uk": "Пакет оголошує Linux як єдину операційну систему (package.json «os»), тести виконуються на Linux",
+        "zh-cn": "该软件包将 Linux 声明为其唯一的操作系统（package.json “os”），测试在 Linux 上运行"
+      },
       "0.1.2": {
         "en": "The settings are translated into all languages of ioBroker\nNode.js 22.12 or newer is required (the mDNS library needs it)\nAll timers are the ones of the adapter: nothing runs on after the instance stopped\nWithout a Bluetooth controller the log, the controller selection and \"Check system\" tell why, e.g. for an LXC container (Proxmox), which cannot use Bluetooth\nThe controller list of the settings is no longer empty when it is opened while the instance starts",
         "de": "Die Einstellungen sind in alle Sprachen von ioBroker übersetzt\nNode.js 22.12 oder neuer ist nötig (die mDNS-Bibliothek braucht es)\nAlle Timer sind die des Adapters: Nach dem Stopp der Instanz läuft nichts mehr weiter\nOhne Bluetooth-Controller nennen Log, Controller-Auswahl und „System prüfen“ den Grund, z. B. bei einem LXC-Container (Proxmox), der kein Bluetooth nutzen kann\nDie Controller-Liste der Einstellungen ist nicht mehr leer, wenn sie während des Starts der Instanz geöffnet wird",
