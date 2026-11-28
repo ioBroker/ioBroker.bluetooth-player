@@ -1,208 +1,239 @@
 {
-    "common": {
-        "name": "bluetooth-player",
-        "version": "0.0.1",
-        "news": {
-            "0.0.1": {
-                "en": "Initial release: plays URLs, Music Assistant (Sendspin) and AirPlay on one or more Bluetooth speakers",
-                "de": "Erste Version: spielt URLs, Music Assistant (Sendspin) und AirPlay auf einem oder mehreren Bluetooth-Lautsprechern",
-                "ru": "Первая версия: воспроизводит URL, Music Assistant (Sendspin) и AirPlay на одной или нескольких Bluetooth-колонках",
-                "pt": "Versão inicial: reproduz URLs, Music Assistant (Sendspin) e AirPlay em um ou mais alto-falantes Bluetooth",
-                "nl": "Eerste versie: speelt URL's, Music Assistant (Sendspin) en AirPlay af op een of meer Bluetooth-luidsprekers",
-                "fr": "Première version : lit des URL, Music Assistant (Sendspin) et AirPlay sur une ou plusieurs enceintes Bluetooth",
-                "it": "Prima versione: riproduce URL, Music Assistant (Sendspin) e AirPlay su uno o più altoparlanti Bluetooth",
-                "es": "Primera versión: reproduce URL, Music Assistant (Sendspin) y AirPlay en uno o varios altavoces Bluetooth",
-                "pl": "Pierwsza wersja: odtwarza adresy URL, Music Assistant (Sendspin) i AirPlay na jednym lub kilku głośnikach Bluetooth",
-                "uk": "Перша версія: відтворює URL, Music Assistant (Sendspin) і AirPlay на одній або кількох Bluetooth-колонках",
-                "zh-cn": "首个版本：在一个或多个蓝牙音箱上播放 URL、Music Assistant（Sendspin）和 AirPlay"
-            }
-        },
-        "titleLang": {
-            "en": "Bluetooth player",
-            "de": "Bluetooth-Player",
-            "ru": "Bluetooth-плеер",
-            "pt": "Reprodutor Bluetooth",
-            "nl": "Bluetooth-speler",
-            "fr": "Lecteur Bluetooth",
-            "it": "Lettore Bluetooth",
-            "es": "Reproductor Bluetooth",
-            "pl": "Odtwarzacz Bluetooth",
-            "uk": "Bluetooth-плеєр",
-            "zh-cn": "蓝牙播放器"
-        },
-        "desc": {
-            "en": "Plays internet radio / any URL, Music Assistant (Sendspin) and AirPlay on Bluetooth speakers",
-            "de": "Spielt Internetradio / beliebige URLs, Music Assistant (Sendspin) und AirPlay auf Bluetooth-Lautsprechern",
-            "ru": "Воспроизводит интернет-радио / любые URL, Music Assistant (Sendspin) и AirPlay на Bluetooth-колонках",
-            "pt": "Reproduz rádio na internet / qualquer URL, Music Assistant (Sendspin) e AirPlay em alto-falantes Bluetooth",
-            "nl": "Speelt internetradio / elke URL, Music Assistant (Sendspin) en AirPlay af op Bluetooth-luidsprekers",
-            "fr": "Lit la radio internet / toute URL, Music Assistant (Sendspin) et AirPlay sur des enceintes Bluetooth",
-            "it": "Riproduce radio internet / qualsiasi URL, Music Assistant (Sendspin) e AirPlay su altoparlanti Bluetooth",
-            "es": "Reproduce radio por internet / cualquier URL, Music Assistant (Sendspin) y AirPlay en altavoces Bluetooth",
-            "pl": "Odtwarza radio internetowe / dowolne adresy URL, Music Assistant (Sendspin) i AirPlay na głośnikach Bluetooth",
-            "uk": "Відтворює інтернет-радіо / будь-які URL, Music Assistant (Sendspin) і AirPlay на Bluetooth-колонках",
-            "zh-cn": "在蓝牙音箱上播放网络电台/任意 URL、Music Assistant（Sendspin）和 AirPlay"
-        },
-        "authors": ["ioBroker"],
-        "licenseInformation": {
-            "license": "MIT",
-            "type": "free"
-        },
-        "tier": 3,
-        "keywords": ["bluetooth", "speaker", "music assistant", "sendspin", "airplay", "radio", "a2dp"],
-        "platform": "Javascript/Node.js",
-        "icon": "bluetooth-player.svg",
-        "enabled": true,
-        "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.bluetooth-player/main/admin/bluetooth-player.svg",
-        "readme": "https://github.com/ioBroker/ioBroker.bluetooth-player/blob/main/README.md",
-        "loglevel": "info",
-        "mode": "daemon",
-        "nogit": true,
-        "type": "multimedia",
-        "compact": false,
-        "connectionType": "local",
-        "dataSource": "push",
-        "declareUsedResources": true,
-        "adminUI": {
-            "config": "json"
-        },
-        "dependencies": [
-            {
-                "js-controller": ">=6.0.11"
-            }
-        ],
-        "globalDependencies": [
-            {
-                "admin": ">=7.7.31"
-            }
-        ],
-        "os": ["linux"],
-        "osDependencies": {
-            "linux": ["bluez", "bluez-alsa-utils", "libasound2-plugin-bluez", "alsa-utils", "ffmpeg"]
-        },
-        "messagebox": true
+  "common": {
+    "name": "bluetooth-player",
+    "version": "0.1.0",
+    "news": {
+      "0.1.0": {
+        "en": "Added announcements (state `announce`, `control.announce` and the message `announce`), e.g. for sayit: they play over the current playback, which continues afterwards\nThe check buttons show their result in a dialog with a copy button (admin 7.7.31 or newer)",
+        "de": "Ankündigungen hinzugefügt (Status `announce`, `control.announce` und `announce`), z. B. für sayit: sie überspielen das aktuelle Playback, das danach fortgesetzt wird\nDie Häkchen zeigen ihr Ergebnis in einem Kopierdialog an (Admin 7.7.31 oder neuer)",
+        "ru": "Добавлены объявления (состояние `announce`, `control.announce` и сообщение `announce`), например, сообщение sayit: они воспроизводятся поверх текущего воспроизведения, которое продолжается затем\nРезультат кнопок проверки отображается в диалоговом окне с кнопкой копирования (admin 7.7.31 или новее)",
+        "pt": "Anúncios adicionados (state `announce`, `control.announce` e a mensagem `announce`), por exemplo: eles reproduzem a reprodução atual, que continua depois\nOs botões de seleção exibem o resultado com um botão de cópia (admin 7.7.31 ou superior)",
+        "nl": "Aankondigingen toegevoegd (vermeld `aankondiging`, `control.announce` en het bericht `aankondiging`), bijvoorbeeld voor sayit: ze spelen de huidige weergave af, die daarna wordt voortgezet\nDe controleknoppen tonen hun resultaat in een dialoogvenster met een kopieerknop (admin 7.7.31 of nieuwer)",
+        "fr": "Des annonces ont été ajoutées (indiquez « announce », « control.announce » et le message « announce »), par exemple pour sayit : elles sont diffusées pendant la lecture en cours, qui continue ensuite\nLes boutons à cocher affichent leur résultat avec un bouton de copie (admin 7.7.31 ou version ultérieure)",
+        "it": "Annunci aggiunti (stato `announce`, `control.announce` e messaggio `announce`), ad esempio per sayit: riproducono la riproduzione corrente, che continua dopo\nI tasti mostrano il risultato in una finestra di dialogo con copia (admin 7.7.31 o più recente)",
+        "es": "Se han añadido anuncios (diga «anunciar», «controlar» y el mensaje «anunciar»), por ejemplo, por decirlo: se reproducen durante la reproducción actual y continúa después\nLos botones muestran su resultado en un cuadro de diálogo con un botón de copia (admin 7.7.31 o posterior)",
+        "pl": "Dodano ogłoszenia (stan `ogłoszenie`, `control.Announce` i komunikat `ogłoszenie`), np. dla sayit: odtwarzają się w bieżącym odtwarzaniu, które kontynuuje się później\nPrzyciski sprawdzania pokazują swój wynik w oknie dialogowym z przyciskiem kopiowania (admin 7.7.31 lub nowszy)",
+        "uk": "Додані оголошення (стан `Announce`, `control.Announce` та повідомлення `Announce`), наприклад для sayit: вони відтворюються над поточним відтворенням, яке продовжується згодом\nКнопки перевірки показують свій результат у діалоговому вікні з кнопкою копіювання (admin 7.7.31 або новіше)",
+        "zh-cn": "添加了公告（状态 “通知”、“control.announce” 和 “announce” 消息），例如：它们在当前播放时播放，之后继续\n勾选按钮在带有复制按钮的对话框中显示结果（管理员 7.7.31 或更高版本）"
+      },
+      "0.0.1": {
+        "en": "Initial release: plays URLs, Music Assistant (Sendspin) and AirPlay on one or more Bluetooth speakers",
+        "de": "Erste Version: spielt URLs, Music Assistant (Sendspin) und AirPlay auf einem oder mehreren Bluetooth-Lautsprechern",
+        "ru": "Первая версия: воспроизводит URL, Music Assistant (Sendspin) и AirPlay на одной или нескольких Bluetooth-колонках",
+        "pt": "Versão inicial: reproduz URLs, Music Assistant (Sendspin) e AirPlay em um ou mais alto-falantes Bluetooth",
+        "nl": "Eerste versie: speelt URL's, Music Assistant (Sendspin) en AirPlay af op een of meer Bluetooth-luidsprekers",
+        "fr": "Première version : lit des URL, Music Assistant (Sendspin) et AirPlay sur une ou plusieurs enceintes Bluetooth",
+        "it": "Prima versione: riproduce URL, Music Assistant (Sendspin) e AirPlay su uno o più altoparlanti Bluetooth",
+        "es": "Primera versión: reproduce URL, Music Assistant (Sendspin) y AirPlay en uno o varios altavoces Bluetooth",
+        "pl": "Pierwsza wersja: odtwarza adresy URL, Music Assistant (Sendspin) i AirPlay na jednym lub kilku głośnikach Bluetooth",
+        "uk": "Перша версія: відтворює URL, Music Assistant (Sendspin) і AirPlay на одній або кількох Bluetooth-колонках",
+        "zh-cn": "首个版本：在一个或多个蓝牙音箱上播放 URL、Music Assistant（Sendspin）和 AirPlay"
+      }
     },
-    "native": {
-        "speakers": [],
-        "autoSetup": true,
-        "controller": "",
-        "backend": "bluealsa",
-        "pulseServer": "",
-        "latencyMs": 150,
-        "customCommand": "",
-        "ffmpegPath": "",
-        "shairportPath": "",
-        "bluetoothctlPath": "",
-        "sendspinBasePort": 8928,
-        "airplayBasePort": 7000,
-        "defaultOutputDelay": 300,
-        "leadTimeMs": 1000,
-        "pollInterval": 15,
-        "reconnectInterval": 60,
-        "idleTimeout": 15,
-        "bindAddress": "",
-        "pairMac": "",
-        "testSpeaker": "",
-        "scanTime": 0
+    "titleLang": {
+      "en": "Bluetooth player",
+      "de": "Bluetooth-Player",
+      "ru": "Bluetooth-плеер",
+      "pt": "Reprodutor Bluetooth",
+      "nl": "Bluetooth-speler",
+      "fr": "Lecteur Bluetooth",
+      "it": "Lettore Bluetooth",
+      "es": "Reproductor Bluetooth",
+      "pl": "Odtwarzacz Bluetooth",
+      "uk": "Bluetooth-плеєр",
+      "zh-cn": "蓝牙播放器"
     },
-    "objects": [],
-    "instanceObjects": [
-        {
-            "_id": "info",
-            "type": "channel",
-            "common": {
-                "name": "Information"
-            },
-            "native": {}
-        },
-        {
-            "_id": "info.connection",
-            "type": "state",
-            "common": {
-                "name": "Bluetooth controller available",
-                "type": "boolean",
-                "role": "indicator.connected",
-                "read": true,
-                "write": false,
-                "def": false
-            },
-            "native": {}
-        },
-        {
-            "_id": "control",
-            "type": "channel",
-            "common": {
-                "name": "Control of several speakers"
-            },
-            "native": {}
-        },
-        {
-            "_id": "control.url",
-            "type": "state",
-            "common": {
-                "name": "Play URL on the speakers in control.targets (empty = stop)",
-                "type": "string",
-                "role": "text.url",
-                "read": true,
-                "write": true,
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "control.announce",
-            "type": "state",
-            "common": {
-                "name": "Announcement on all speakers (or the speakers in the JSON), what plays continues afterwards: URL, or JSON {url or file, volume, speakers}",
-                "type": "string",
-                "role": "text",
-                "read": true,
-                "write": true,
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "control.targets",
-            "type": "state",
-            "common": {
-                "name": "Speakers for control.url: names or MAC addresses, comma separated (empty = all)",
-                "type": "string",
-                "role": "text",
-                "read": true,
-                "write": true,
-                "def": ""
-            },
-            "native": {}
-        },
-        {
-            "_id": "control.stop",
-            "type": "state",
-            "common": {
-                "name": "Stop all speakers",
-                "type": "boolean",
-                "role": "button.stop",
-                "read": false,
-                "write": true,
-                "def": false
-            },
-            "native": {}
-        },
-        {
-            "_id": "control.volume",
-            "type": "state",
-            "common": {
-                "name": "Volume of all speakers",
-                "type": "number",
-                "role": "level.volume",
-                "unit": "%",
-                "min": 0,
-                "max": 100,
-                "read": true,
-                "write": true,
-                "def": 50
-            },
-            "native": {}
-        }
-    ]
+    "desc": {
+      "en": "Plays internet radio / any URL, Music Assistant (Sendspin) and AirPlay on Bluetooth speakers",
+      "de": "Spielt Internetradio / beliebige URLs, Music Assistant (Sendspin) und AirPlay auf Bluetooth-Lautsprechern",
+      "ru": "Воспроизводит интернет-радио / любые URL, Music Assistant (Sendspin) и AirPlay на Bluetooth-колонках",
+      "pt": "Reproduz rádio na internet / qualquer URL, Music Assistant (Sendspin) e AirPlay em alto-falantes Bluetooth",
+      "nl": "Speelt internetradio / elke URL, Music Assistant (Sendspin) en AirPlay af op Bluetooth-luidsprekers",
+      "fr": "Lit la radio internet / toute URL, Music Assistant (Sendspin) et AirPlay sur des enceintes Bluetooth",
+      "it": "Riproduce radio internet / qualsiasi URL, Music Assistant (Sendspin) e AirPlay su altoparlanti Bluetooth",
+      "es": "Reproduce radio por internet / cualquier URL, Music Assistant (Sendspin) y AirPlay en altavoces Bluetooth",
+      "pl": "Odtwarza radio internetowe / dowolne adresy URL, Music Assistant (Sendspin) i AirPlay na głośnikach Bluetooth",
+      "uk": "Відтворює інтернет-радіо / будь-які URL, Music Assistant (Sendspin) і AirPlay на Bluetooth-колонках",
+      "zh-cn": "在蓝牙音箱上播放网络电台/任意 URL、Music Assistant（Sendspin）和 AirPlay"
+    },
+    "authors": [
+      "ioBroker"
+    ],
+    "licenseInformation": {
+      "license": "MIT",
+      "type": "free"
+    },
+    "tier": 3,
+    "keywords": [
+      "bluetooth",
+      "speaker",
+      "music assistant",
+      "sendspin",
+      "airplay",
+      "radio",
+      "a2dp"
+    ],
+    "platform": "Javascript/Node.js",
+    "icon": "bluetooth-player.svg",
+    "enabled": true,
+    "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.bluetooth-player/main/admin/bluetooth-player.svg",
+    "readme": "https://github.com/ioBroker/ioBroker.bluetooth-player/blob/main/README.md",
+    "loglevel": "info",
+    "mode": "daemon",
+    "nogit": true,
+    "type": "multimedia",
+    "compact": false,
+    "connectionType": "local",
+    "dataSource": "push",
+    "declareUsedResources": true,
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=6.0.11"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.7.31"
+      }
+    ],
+    "os": [
+      "linux"
+    ],
+    "osDependencies": {
+      "linux": [
+        "bluez",
+        "bluez-alsa-utils",
+        "libasound2-plugin-bluez",
+        "alsa-utils",
+        "ffmpeg"
+      ]
+    },
+    "messagebox": true
+  },
+  "native": {
+    "speakers": [],
+    "autoSetup": true,
+    "controller": "",
+    "backend": "bluealsa",
+    "pulseServer": "",
+    "latencyMs": 150,
+    "customCommand": "",
+    "ffmpegPath": "",
+    "shairportPath": "",
+    "bluetoothctlPath": "",
+    "sendspinBasePort": 8928,
+    "airplayBasePort": 7000,
+    "defaultOutputDelay": 300,
+    "leadTimeMs": 1000,
+    "pollInterval": 15,
+    "reconnectInterval": 60,
+    "idleTimeout": 15,
+    "bindAddress": "",
+    "pairMac": "",
+    "testSpeaker": "",
+    "scanTime": 0
+  },
+  "objects": [],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Bluetooth controller available",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "control",
+      "type": "channel",
+      "common": {
+        "name": "Control of several speakers"
+      },
+      "native": {}
+    },
+    {
+      "_id": "control.url",
+      "type": "state",
+      "common": {
+        "name": "Play URL on the speakers in control.targets (empty = stop)",
+        "type": "string",
+        "role": "text.url",
+        "read": true,
+        "write": true,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "control.announce",
+      "type": "state",
+      "common": {
+        "name": "Announcement on all speakers (or the speakers in the JSON), what plays continues afterwards: URL, or JSON {url or file, volume, speakers}",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "control.targets",
+      "type": "state",
+      "common": {
+        "name": "Speakers for control.url: names or MAC addresses, comma separated (empty = all)",
+        "type": "string",
+        "role": "text",
+        "read": true,
+        "write": true,
+        "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "control.stop",
+      "type": "state",
+      "common": {
+        "name": "Stop all speakers",
+        "type": "boolean",
+        "role": "button.stop",
+        "read": false,
+        "write": true,
+        "def": false
+      },
+      "native": {}
+    },
+    {
+      "_id": "control.volume",
+      "type": "state",
+      "common": {
+        "name": "Volume of all speakers",
+        "type": "number",
+        "role": "level.volume",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "read": true,
+        "write": true,
+        "def": 50
+      },
+      "native": {}
+    }
+  ]
 }

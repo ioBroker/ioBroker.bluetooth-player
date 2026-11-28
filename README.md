@@ -239,8 +239,7 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
+### 0.1.0 (2026-11-28)
 
 - (@GermanBluefox) Added announcements (state `announce`, `control.announce` and the message `announce`), e.g. for sayit: they play over the current playback, which continues afterwards
 - (@GermanBluefox) The check buttons show their result in a dialog with a copy button (admin 7.7.31 or newer)
