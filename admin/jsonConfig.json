@@ -1,0 +1,586 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "speakersTab": {
+            "type": "panel",
+            "label": "Speakers",
+            "items": {
+                "_controllerHeader": {
+                    "type": "header",
+                    "size": 3,
+                    "text": "Bluetooth controller",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "controller": {
+                    "type": "selectSendTo",
+                    "command": "listControllers",
+                    "label": "Bluetooth controller for the speakers",
+                    "help": "Controllers that other programs use (e.g. the BLE gateway) are shown, but are never used. Save to apply.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 8,
+                    "xl": 8
+                },
+                "_scanHeader": {
+                    "type": "header",
+                    "size": 3,
+                    "text": "Find and pair a Bluetooth speaker",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_scanHelp": {
+                    "type": "staticText",
+                    "text": "Put the speaker into pairing mode, press \"Scan\", select it and press \"Pair and add\". The instance must be running.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_scan": {
+                    "type": "sendTo",
+                    "command": "scan",
+                    "label": "Scan (15 s)",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "useNative": true,
+                    "timeout": 40000,
+                    "jsonData": "{\"seconds\":15,\"pairMac\":\"${data.pairMac || \"\"}\"}",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 2,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "pairMac": {
+                    "type": "selectSendTo",
+                    "command": "listDevices",
+                    "label": "Speaker",
+                    "help": "Press \"Scan\" first - the found speakers appear here (or type the address AA:BB:CC:DD:EE:FF)",
+                    "manual": true,
+                    "alsoDependsOn": ["scanTime"],
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_pair": {
+                    "type": "sendTo",
+                    "command": "pair",
+                    "label": "Pair and add",
+                    "variant": "contained",
+                    "showProcess": true,
+                    "useNative": true,
+                    "timeout": 180000,
+                    "jsonData": "{\"mac\":\"${data.pairMac}\",\"speakers\":${JSON.stringify(data.speakers || [])}}",
+                    "disabled": "!data.pairMac",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 2,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_check": {
+                    "type": "sendTo",
+                    "command": "checkSystem",
+                    "label": "Check system",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "timeout": 600000,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 2,
+                    "lg": 2,
+                    "xl": 2
+                },
+                "_speakersHeader": {
+                    "type": "header",
+                    "size": 3,
+                    "text": "Speakers",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "speakers": {
+                    "type": "table",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "uniqueColumns": ["mac"],
+                    "items": [
+                        {
+                            "type": "checkbox",
+                            "attr": "enabled",
+                            "title": "Active",
+                            "width": "6%",
+                            "default": true
+                        },
+                        {
+                            "type": "text",
+                            "attr": "name",
+                            "title": "Name",
+                            "width": "18%",
+                            "filter": true,
+                            "sort": true,
+                            "default": ""
+                        },
+                        {
+                            "type": "text",
+                            "attr": "mac",
+                            "title": "Bluetooth address",
+                            "width": "16%",
+                            "default": "",
+                            "validator": "/^([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}$/.test(data.mac || '')",
+                            "validatorErrorText": "Format AA:BB:CC:DD:EE:FF",
+                            "validatorNoSaveOnError": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "attr": "keepConnected",
+                            "title": "Keep connected",
+                            "tooltip": "Reconnect the speaker automatically. Otherwise it is only connected when something plays.",
+                            "width": "9%",
+                            "default": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "attr": "sendspin",
+                            "title": "Music Assistant",
+                            "tooltip": "Offer the speaker as Sendspin player to Music Assistant",
+                            "width": "9%",
+                            "default": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "attr": "airplay",
+                            "title": "AirPlay",
+                            "tooltip": "Offer the speaker as AirPlay receiver (needs shairport-sync)",
+                            "width": "7%",
+                            "default": false
+                        },
+                        {
+                            "type": "text",
+                            "attr": "outputDelay",
+                            "title": "Output delay (ms)",
+                            "tooltip": "Latency of the Bluetooth chain for synchronous playback with other Music Assistant players. Empty = default",
+                            "width": "11%",
+                            "default": ""
+                        },
+                        {
+                            "type": "text",
+                            "attr": "sendspinPort",
+                            "title": "Sendspin port",
+                            "tooltip": "Empty = automatic (first port + n)",
+                            "width": "12%",
+                            "default": ""
+                        },
+                        {
+                            "type": "text",
+                            "attr": "airplayPort",
+                            "title": "AirPlay port",
+                            "tooltip": "Empty = automatic (first port + n)",
+                            "width": "12%",
+                            "default": ""
+                        }
+                    ]
+                },
+                "_testHeader": {
+                    "type": "header",
+                    "size": 3,
+                    "text": "Test",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "testSpeaker": {
+                    "type": "selectSendTo",
+                    "command": "listSpeakers",
+                    "label": "Speaker for the test",
+                    "help": "Only saved speakers. The test interrupts what plays.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_testPlay": {
+                    "type": "sendTo",
+                    "command": "testPlay",
+                    "label": "Play test",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "timeout": 90000,
+                    "jsonData": "{\"speaker\":\"${data.testSpeaker}\"}",
+                    "disabled": "!data.testSpeaker",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 2,
+                    "lg": 2,
+                    "xl": 2
+                }
+            }
+        },
+        "outputTab": {
+            "type": "panel",
+            "label": "Audio output",
+            "items": {
+                "autoSetup": {
+                    "type": "checkbox",
+                    "label": "Set up the system automatically",
+                    "help": "On start the adapter installs the missing packages, allows the ioBroker user to use Bluetooth and enables the services. Needs the sudo rights of a standard ioBroker installation.",
+                    "default": true,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "backend": {
+                    "type": "select",
+                    "label": "Audio system",
+                    "options": [
+                        {
+                            "label": "bluez-alsa (aplay)",
+                            "value": "bluealsa"
+                        },
+                        {
+                            "label": "PulseAudio / PipeWire (pacat)",
+                            "value": "pulse"
+                        },
+                        {
+                            "label": "Custom command",
+                            "value": "custom"
+                        }
+                    ],
+                    "default": "bluealsa",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "pulseServer": {
+                    "type": "text",
+                    "label": "Pulse server",
+                    "help": "Empty = default. If the sound server runs for another user: unix:/run/user/1000/pulse/native",
+                    "hidden": "data.backend !== 'pulse'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 5,
+                    "lg": 5,
+                    "xl": 5
+                },
+                "customCommand": {
+                    "type": "text",
+                    "label": "Command",
+                    "help": "Gets s16le PCM on stdin. Placeholders: {mac} {mac_} {rate} {channels} {latency}",
+                    "hidden": "data.backend !== 'custom'",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 8,
+                    "xl": 8
+                },
+                "latencyMs": {
+                    "type": "number",
+                    "label": "Output buffer",
+                    "unit": "ms",
+                    "min": 20,
+                    "max": 2000,
+                    "default": 150,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "idleTimeout": {
+                    "type": "number",
+                    "label": "Release the output after",
+                    "help": "Seconds after playback stopped",
+                    "unit": "s",
+                    "min": 1,
+                    "max": 3600,
+                    "default": 15,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "_checkAudio": {
+                    "type": "sendTo",
+                    "command": "checkAudio",
+                    "label": "Check audio output",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "timeout": 600000,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "_outputHelp": {
+                    "type": "staticText",
+                    "text": "The ioBroker user must be allowed to use the sound server and Bluetooth - see the README.",
+                    "hidden": "data.backend === 'bluealsa' && data.autoSetup !== false",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                }
+            }
+        },
+        "sourcesTab": {
+            "type": "panel",
+            "label": "Music Assistant & AirPlay",
+            "items": {
+                "_maHeader": {
+                    "type": "header",
+                    "size": 3,
+                    "text": "Music Assistant (Sendspin)",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_maHelp": {
+                    "type": "staticText",
+                    "text": "Every speaker with \"Music Assistant\" appears in Music Assistant as Sendspin player (found via mDNS). For a permanent pairing enter the state speakers.<id>.sendspin.pairingToken in Music Assistant.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "sendspinBasePort": {
+                    "type": "port",
+                    "label": "First Sendspin port",
+                    "default": 8928,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "defaultOutputDelay": {
+                    "type": "number",
+                    "label": "Default output delay",
+                    "help": "Typical Bluetooth latency is 150-300 ms",
+                    "unit": "ms",
+                    "min": 0,
+                    "max": 5000,
+                    "default": 300,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "leadTimeMs": {
+                    "type": "number",
+                    "label": "Buffer ahead",
+                    "help": "How far ahead Music Assistant sends the audio",
+                    "unit": "ms",
+                    "min": 200,
+                    "max": 5000,
+                    "default": 1000,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "bindAddress": {
+                    "type": "text",
+                    "label": "Listen on address",
+                    "help": "Empty = all interfaces",
+                    "default": "",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "_apHeader": {
+                    "type": "header",
+                    "size": 3,
+                    "text": "AirPlay",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "_apHelp": {
+                    "type": "staticText",
+                    "text": "The adapter installs shairport-sync itself when a speaker has AirPlay enabled (the Debian package supports AirPlay 1). For AirPlay 2 shairport-sync must be built with AirPlay 2 support and nqptp must run.",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "airplayBasePort": {
+                    "type": "port",
+                    "label": "First AirPlay port",
+                    "default": 7000,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "shairportPath": {
+                    "type": "text",
+                    "label": "Path to shairport-sync",
+                    "help": "Empty = shairport-sync from PATH",
+                    "default": "",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_checkAirPlay": {
+                    "type": "sendTo",
+                    "command": "checkAirPlay",
+                    "label": "Check shairport-sync",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "timeout": 600000,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                }
+            }
+        },
+        "advancedTab": {
+            "type": "panel",
+            "label": "Advanced",
+            "items": {
+                "ffmpegPath": {
+                    "type": "text",
+                    "label": "Path to ffmpeg",
+                    "help": "Empty = ffmpeg from PATH",
+                    "default": "",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_checkFfmpeg": {
+                    "type": "sendTo",
+                    "command": "checkFfmpeg",
+                    "label": "Check ffmpeg",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "timeout": 600000,
+                    "help": "Installs ffmpeg if it is missing",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "bluetoothctlPath": {
+                    "type": "text",
+                    "label": "Path to bluetoothctl",
+                    "help": "Empty = bluetoothctl from PATH",
+                    "default": "",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 4,
+                    "lg": 4,
+                    "xl": 4
+                },
+                "_checkBluetooth": {
+                    "type": "sendTo",
+                    "command": "checkBluetooth",
+                    "label": "Check bluetoothctl",
+                    "variant": "outlined",
+                    "showProcess": true,
+                    "timeout": 120000,
+                    "help": "Bluetooth service, controllers and speakers",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "pollInterval": {
+                    "type": "number",
+                    "label": "Bluetooth status interval",
+                    "unit": "s",
+                    "min": 5,
+                    "max": 600,
+                    "default": 15,
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                },
+                "reconnectInterval": {
+                    "type": "number",
+                    "label": "Reconnect interval",
+                    "help": "For speakers with \"Keep connected\"",
+                    "unit": "s",
+                    "min": 10,
+                    "max": 3600,
+                    "default": 60,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 3,
+                    "lg": 3,
+                    "xl": 3
+                }
+            }
+        }
+    }
+}
