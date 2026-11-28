@@ -239,7 +239,7 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.2 (2026-11-28)
 
 - (@GermanBluefox) The settings are translated into all languages of ioBroker
 - (@GermanBluefox) Node.js 22.12 or newer is required (the mDNS library needs it)
