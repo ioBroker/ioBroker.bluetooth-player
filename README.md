@@ -244,6 +244,8 @@ shows what is installed.
 - (@GermanBluefox) The settings are translated into all languages of ioBroker
 - (@GermanBluefox) Node.js 22.12 or newer is required (the mDNS library needs it)
 - (@GermanBluefox) All timers are the ones of the adapter: nothing runs on after the instance stopped
+- (@GermanBluefox) Without a Bluetooth controller the log, the controller selection and "Check system" tell why, e.g. for an LXC container (Proxmox), which cannot use Bluetooth
+- (@GermanBluefox) The controller list of the settings is no longer empty when it is opened while the instance starts
 
 ### 0.1.1 (2026-11-28)
 

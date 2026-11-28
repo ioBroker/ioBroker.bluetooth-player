@@ -8,7 +8,7 @@
  * Without `busctl` everything falls back to `bluetoothctl` with its default controller.
  */
 import { type ChildProcessWithoutNullStreams, execFile, spawn } from 'node:child_process';
-import { promises as fs } from 'node:fs';
+import { existsSync, promises as fs, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import type { Logger } from './sendspin/types';
@@ -57,6 +57,8 @@ interface ExecResult {
     code: number;
     out: string;
     missing: boolean;
+    /** killed after the timeout */
+    timedOut: boolean;
 }
 
 const MAC_REGEX = /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/;
@@ -96,11 +98,66 @@ function exec(binary: string, args: string[], timeoutMs: number): Promise<ExecRe
                     code: err ? (typeof err.code === 'number' ? err.code : 1) : 0,
                     out: `${stdout || ''}${stderr || ''}`.replace(ANSI_REGEX, ''),
                     missing: err?.code === 'ENOENT',
+                    timedOut: !!(err as { killed?: boolean } | null)?.killed,
                 });
             },
         );
         child.stdin?.end();
     });
+}
+
+let containerName: string | undefined;
+
+/** The container ioBroker runs in ("lxc", "docker", "podman", ...), or "" on a host or in a VM */
+export function detectContainer(): string {
+    if (containerName === undefined) {
+        containerName = '';
+        try {
+            // systemd writes it when it runs in a container (Proxmox LXC: "lxc")
+            containerName = readFileSync('/run/systemd/container', 'utf8').trim();
+        } catch {
+            // no systemd or no container
+        }
+        if (!containerName && existsSync('/.dockerenv')) {
+            containerName = 'docker';
+        } else if (!containerName && existsSync('/run/.containerenv')) {
+            containerName = 'podman';
+        }
+    }
+    return containerName;
+}
+
+/**
+ * Why the system offers no Bluetooth controller at all, for the log, the checks and the settings
+ *
+ * @param t translator
+ * @param short one line for the controller list of the settings
+ */
+export function noControllerReason(t: (en: string, de: string) => string, short = false): string {
+    const container = detectContainer();
+    if (container && short) {
+        return t(
+            `ioBroker runs in a container (${container}) without Bluetooth - see "Check system"`,
+            `ioBroker läuft in einem Container (${container}) ohne Bluetooth – siehe „System prüfen“`,
+        );
+    }
+    if (container) {
+        // the kernel creates Bluetooth sockets only in the network namespace of the host (bt_sock_create)
+        return t(
+            `ioBroker runs in a container (${container}). Linux offers Bluetooth only in the network of the host itself: an LXC container (e.g. on Proxmox) has its own network and so no Bluetooth, even with the USB dongle passed through; a Docker container needs network_mode: host. Run ioBroker - or a second ioBroker host for this adapter - in a VM with the dongle passed through via USB, or on a device with Bluetooth such as a Raspberry Pi.`,
+            `ioBroker läuft in einem Container (${container}). Linux stellt Bluetooth nur im Netzwerk des Hosts selbst bereit: Ein LXC-Container (z. B. unter Proxmox) hat ein eigenes Netzwerk und damit kein Bluetooth, auch nicht mit durchgereichtem USB-Dongle; ein Docker-Container braucht network_mode: host. ioBroker – oder einen zweiten ioBroker-Host für diesen Adapter – in einer VM mit per USB durchgereichtem Dongle betreiben oder auf einem Gerät mit Bluetooth wie einem Raspberry Pi.`,
+        );
+    }
+    if (short) {
+        return t(
+            'no Bluetooth controller found - see "Check system"',
+            'kein Bluetooth-Controller gefunden – siehe „System prüfen“',
+        );
+    }
+    return t(
+        'The system offers no Bluetooth controller: is the dongle plugged in (lsusb) and its driver loaded (lsmod | grep btusb)? In a VM the dongle must be passed through via USB.',
+        'Das System stellt keinen Bluetooth-Controller bereit: Steckt der Dongle (lsusb) und ist sein Treiber geladen (lsmod | grep btusb)? In einer VM muss der Dongle per USB durchgereicht werden.',
+    );
 }
 
 function variant<T>(props: Record<string, Variant> | undefined, name: string): T | undefined {
@@ -192,7 +249,10 @@ export class Bluetooth {
         ]);
         if (result.code !== 0) {
             if (!result.missing) {
-                this.warnDbus(`BlueZ D-Bus: ${result.out.trim()}`);
+                const reason = result.timedOut
+                    ? 'bluetoothd did not answer within 15 s'
+                    : result.out.trim() || `busctl exit code ${result.code}`;
+                this.warnDbus(`BlueZ D-Bus: ${reason}`);
             }
             return null;
         }
@@ -353,6 +413,8 @@ export class Bluetooth {
                     this.log.error(
                         `Bluetooth controller ${this.controller} not found (in use by another program?). Free: ${freeText}`,
                     );
+                } else if (!Bluetooth.controllersOf(objects).length) {
+                    this.log.error(`No Bluetooth controller found. ${noControllerReason(en => en)}`);
                 } else {
                     this.log.error('No free Bluetooth controller found');
                 }
@@ -383,7 +445,9 @@ export class Bluetooth {
             return false;
         }
         if (/No default controller available/i.test(out) || !/Controller [0-9A-F:]{17}/i.test(out)) {
-            this.log.error(`No Bluetooth controller found (${out.trim().split('\n')[0] || 'no output'})`);
+            this.log.error(
+                `No Bluetooth controller found (${out.trim().split('\n')[0] || 'no output'}). ${noControllerReason(en => en)}`,
+            );
             return false;
         }
         if (/Powered: no/i.test(out)) {

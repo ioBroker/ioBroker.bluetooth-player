@@ -9,7 +9,7 @@ import path from 'node:path';
 
 import type { AirPlayReceiver } from './airplay';
 import { type OutputConfig, findPulseSink, outputEnv, splitCommandLine } from './audioOutput';
-import type { Bluetooth, BluetoothController } from './bluetooth';
+import { type Bluetooth, type BluetoothController, noControllerReason } from './bluetooth';
 import { type SetupReport, type SystemSetup, requiredPackages } from './systemSetup';
 
 export interface CheckSpeaker {
@@ -218,6 +218,7 @@ export async function checkBluetooth(ctx: CheckContext, r = new Report(ctx.t)): 
     }
     if (!controllers.length) {
         r.bad(t('no Bluetooth controller found', 'kein Bluetooth-Controller gefunden'));
+        r.info(noControllerReason(t));
     } else if (!current) {
         r.bad(
             ctx.configuredController

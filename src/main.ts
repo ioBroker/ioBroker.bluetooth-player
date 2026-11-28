@@ -16,7 +16,14 @@ import type { SpeakerConfigRow } from './lib/adapter-config';
 import { AirPlayReceiver, airplayUdpPorts } from './lib/airplay';
 import { parseAnnouncement, splitStorageFile } from './lib/announcement';
 import type { OutputConfig } from './lib/audioOutput';
-import { Bluetooth, type BluetoothController, type BluetoothDevice, isValidMac, normalizeMac } from './lib/bluetooth';
+import {
+    Bluetooth,
+    type BluetoothController,
+    type BluetoothDevice,
+    isValidMac,
+    noControllerReason,
+    normalizeMac,
+} from './lib/bluetooth';
 import { SENDSPIN_DEFAULT_PORT, SendspinClient } from './lib/sendspin/client';
 import type { SendspinPersistedState } from './lib/sendspin/types';
 import { Speaker, type SpeakerStatus } from './lib/speaker';
@@ -271,6 +278,9 @@ function speakerCandidates(devices: BluetoothDevice[]): BluetoothDevice[] {
 
 class BluetoothPlayer extends utils.Adapter {
     private bluetooth!: Bluetooth;
+    /** Resolves once onReady created `bluetooth`: the admin asks for the controllers while the instance starts */
+    private readonly bluetoothCreated: Promise<void>;
+    private markBluetoothCreated: () => void = () => undefined;
     private outputConfig!: OutputConfig;
     private readonly speakers = new Map<string, Speaker>();
     private readonly speakerConfigs = new Map<string, ResolvedSpeakerConfig>();
@@ -293,6 +303,7 @@ class BluetoothPlayer extends utils.Adapter {
         super({ ...options, name: 'bluetooth-player' });
         // the library classes (speakers, Sendspin, AirPlay, ...) use the timers of the adapter
         useAdapterTimers(this);
+        this.bluetoothCreated = new Promise(resolve => (this.markBluetoothCreated = resolve));
         this.on('ready', () => this.onReady());
         this.on('stateChange', (id, state) => this.onStateChange(id, state));
         this.on('message', obj => this.onMessage(obj));
@@ -319,6 +330,7 @@ class BluetoothPlayer extends utils.Adapter {
             (cfg.controller || '').trim(),
         );
         this.bluetooth.setTranslator((en, de) => this.t(en, de));
+        this.markBluetoothCreated();
 
         // packages, permissions and services - nothing has to be set up on the command line
         try {
@@ -863,6 +875,8 @@ class BluetoothPlayer extends utils.Adapter {
         };
         const msg = (obj.message && typeof obj.message === 'object' ? obj.message : {}) as Record<string, any>;
         try {
+            // a message right after the start (the admin lists the controllers) must not find bluetooth undefined
+            await this.bluetoothCreated;
             switch (obj.command) {
                 case 'scan': {
                     if (!this.btAvailable) {
@@ -927,10 +941,12 @@ class BluetoothPlayer extends utils.Adapter {
                     reply([
                         {
                             value: '',
-                            label: this.t(
-                                `Automatic (first free controller${current ? `: ${current.mac}` : ''})`,
-                                `Automatisch (erster freier Controller${current ? `: ${current.mac}` : ''})`,
-                            ),
+                            label: controllers.length
+                                ? this.t(
+                                      `Automatic (first free controller${current ? `: ${current.mac}` : ''})`,
+                                      `Automatisch (erster freier Controller${current ? `: ${current.mac}` : ''})`,
+                                  )
+                                : `${this.t('Automatic', 'Automatisch')} (${noControllerReason((en, de) => this.t(en, de), true)})`,
                         },
                         ...controllers.map(c => ({
                             value: c.mac || c.hci || '',
