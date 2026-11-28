@@ -57,7 +57,7 @@ jobs:
           node-version: ${{ matrix.node-version }}
           # io-package.json allows only Linux: js-controller adds no instance on Windows and macOS, so only the
           # unit tests run there
-          integration-test-command: ${{ matrix.os == 'ubuntu-latest' && 'npm run test:integration' || 'echo "Linux only: no integration test"' }}
+          integration-test-command: ${{ matrix.os == 'ubuntu-latest' && 'npm run test:integration' || 'echo Linux only, no integration test' }}
 
   # Deploys the final package to NPM
   deploy:
