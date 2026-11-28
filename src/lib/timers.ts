@@ -15,11 +15,12 @@ declare const timerBrand: unique symbol;
 /** A running timeout or interval */
 export type Timer = { readonly [timerBrand]: true };
 
+/** The timer methods of the adapter */
 interface TimerHost {
-    setTimeout(cb: () => void, ms: number): unknown;
-    clearTimeout(timer: never): void;
-    setInterval(cb: () => void, ms: number): unknown;
-    clearInterval(interval: never): void;
+    setTimeout: (cb: () => void, ms: number) => unknown;
+    clearTimeout: (timer: never) => void;
+    setInterval: (cb: () => void, ms: number) => unknown;
+    clearInterval: (interval: never) => void;
 }
 
 let adapter: TimerHost | null = null;
