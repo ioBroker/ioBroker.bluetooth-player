@@ -7,6 +7,7 @@ import { EventEmitter } from 'node:events';
 
 import type { PcmFormat } from './audioOutput';
 import type { Logger } from './sendspin/types';
+import { startTimeout, stopTimeout } from './timers';
 
 export const URL_FORMAT: PcmFormat = { sampleRate: 48000, channels: 2 };
 
@@ -58,7 +59,7 @@ export async function resolveStreamUrl(url: string, log: Logger, depth = 0): Pro
         return url;
     }
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), PLAYLIST_TIMEOUT_MS);
+    const timer = startTimeout(() => controller.abort(), PLAYLIST_TIMEOUT_MS);
     try {
         const response = await fetch(url, { signal: controller.signal, redirect: 'follow' });
         if (!response.ok || !response.body) {
@@ -93,7 +94,7 @@ export async function resolveStreamUrl(url: string, log: Logger, depth = 0): Pro
         log.warn(`Could not read the playlist ${url}: ${(e as Error).message}; trying it directly`);
         return url;
     } finally {
-        clearTimeout(timer);
+        stopTimeout(timer);
     }
 }
 
@@ -264,9 +265,8 @@ export class UrlSource extends EventEmitter<UrlSourceEvents> {
         const proc = this.proc;
         this.proc = null;
         if (proc) {
-            const timer = setTimeout(() => proc.kill('SIGKILL'), 2000);
-            timer.unref();
-            proc.once('close', () => clearTimeout(timer));
+            const timer = startTimeout(() => proc.kill('SIGKILL'), 2000, { unref: true });
+            proc.once('close', () => stopTimeout(timer));
             proc.kill('SIGTERM');
         }
         this.emit('ended', reason);

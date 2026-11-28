@@ -12,6 +12,7 @@
  */
 import { nowUs } from './sendspin/client';
 import type { PcmFormat } from './audioOutput';
+import { startInterval, stopInterval, type Timer } from './timers';
 
 interface QueuedChunk {
     /** play time of the first frame (local µs) */
@@ -40,7 +41,7 @@ export interface PlayoutStats {
 export class TimedPlayout {
     private readonly queue: QueuedChunk[] = [];
     private cursorUs: number | null = null;
-    private timer: NodeJS.Timeout | null = null;
+    private timer: Timer | null = null;
     private readonly frameUs: number;
     private readonly bytesPerFrame: number;
     private lastFrame: Buffer;
@@ -67,12 +68,12 @@ export class TimedPlayout {
             return;
         }
         this.cursorUs = null;
-        this.timer = setInterval(() => this.tick(), TICK_MS);
+        this.timer = startInterval(() => this.tick(), TICK_MS);
     }
 
     stop(): void {
         if (this.timer) {
-            clearInterval(this.timer);
+            stopInterval(this.timer);
             this.timer = null;
         }
         this.queue.length = 0;

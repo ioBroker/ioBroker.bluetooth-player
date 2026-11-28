@@ -11,6 +11,7 @@ import path from 'node:path';
 
 import type { PcmFormat } from './audioOutput';
 import type { Logger } from './sendspin/types';
+import { startTimeout, stopTimeout, type Timer } from './timers';
 
 export const AIRPLAY_FORMAT: PcmFormat = { sampleRate: 44100, channels: 2 };
 
@@ -58,8 +59,8 @@ export class AirPlayReceiver extends EventEmitter<AirPlayEvents> {
     private proc: ChildProcessWithoutNullStreams | null = null;
     private stopped = true;
     private active = false;
-    private idleTimer: NodeJS.Timeout | null = null;
-    private restartTimer: NodeJS.Timeout | null = null;
+    private idleTimer: Timer | null = null;
+    private restartTimer: Timer | null = null;
     private stderr = '';
 
     constructor(private readonly options: AirPlayOptions) {
@@ -154,7 +155,7 @@ export class AirPlayReceiver extends EventEmitter<AirPlayEvents> {
             this.options.log.warn(
                 `[${this.options.name}] shairport-sync stopped (${reason}), restarting in ${RESTART_DELAY_MS / 1000} s`,
             );
-            this.restartTimer = setTimeout(() => {
+            this.restartTimer = startTimeout(() => {
                 this.restartTimer = null;
                 this.spawn(file);
             }, RESTART_DELAY_MS);
@@ -168,9 +169,9 @@ export class AirPlayReceiver extends EventEmitter<AirPlayEvents> {
                 this.emit('start');
             }
             if (this.idleTimer) {
-                clearTimeout(this.idleTimer);
+                stopTimeout(this.idleTimer);
             }
-            this.idleTimer = setTimeout(() => this.setIdle(), IDLE_MS);
+            this.idleTimer = startTimeout(() => this.setIdle(), IDLE_MS);
         }
         if (this.active) {
             this.emit('audio', pcm);
@@ -179,7 +180,7 @@ export class AirPlayReceiver extends EventEmitter<AirPlayEvents> {
 
     private setIdle(): void {
         if (this.idleTimer) {
-            clearTimeout(this.idleTimer);
+            stopTimeout(this.idleTimer);
             this.idleTimer = null;
         }
         if (this.active) {
@@ -197,7 +198,7 @@ export class AirPlayReceiver extends EventEmitter<AirPlayEvents> {
     async stop(): Promise<void> {
         this.stopped = true;
         if (this.restartTimer) {
-            clearTimeout(this.restartTimer);
+            stopTimeout(this.restartTimer);
             this.restartTimer = null;
         }
         this.setIdle();
@@ -205,12 +206,12 @@ export class AirPlayReceiver extends EventEmitter<AirPlayEvents> {
         this.proc = null;
         if (proc) {
             await new Promise<void>(resolve => {
-                const timer = setTimeout(() => {
+                const timer = startTimeout(() => {
                     proc.kill('SIGKILL');
                     resolve();
                 }, 3000);
                 proc.once('close', () => {
-                    clearTimeout(timer);
+                    stopTimeout(timer);
                     resolve();
                 });
                 proc.kill('SIGTERM');

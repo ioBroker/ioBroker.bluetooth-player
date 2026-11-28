@@ -12,6 +12,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 
 import type { Logger } from './sendspin/types';
+import { startTimeout, stopTimeout, sleep, type Timer } from './timers';
 
 export interface BluetoothDevice {
     mac: string;
@@ -66,7 +67,6 @@ const A2DP_SINK_UUID = '0000110b';
 const PAIR_SCAN_MS = 25_000;
 const PAIR_TIMEOUT_MS = 60_000;
 
-const delay = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
 /** "Audio" major service class bit of the Class of Device */
 const COD_AUDIO_SERVICE = 0x200000;
 /** "Audio/Video" major device class */
@@ -505,7 +505,7 @@ export class Bluetooth {
             const session = await this.openSession(controller?.mac || '', false);
             try {
                 session.send('scan on');
-                await delay(duration * 1000);
+                await sleep(duration * 1000);
                 session.send('scan off');
                 await session.waitFor(/Discovery stopped|Discovering: no/i, 2000);
             } finally {
@@ -523,7 +523,7 @@ export class Bluetooth {
         const session = new BluetoothctlSession(this.binary, agent ? ['--agent', 'NoInputNoOutput'] : [], this.log);
         // bluetoothctl reads the controllers first
         await session.waitFor(/Agent registered|Controller [0-9A-F:]{17}|Waiting to connect/i, 3000, 0);
-        await delay(300);
+        await sleep(300);
         if (controllerMac) {
             session.send(`select ${controllerMac}`);
         }
@@ -712,7 +712,7 @@ interface Waiter {
     regex: RegExp;
     from: number;
     resolve: (match: RegExpMatchArray | null) => void;
-    timer: NodeJS.Timeout;
+    timer: Timer;
 }
 
 /** An interactive bluetoothctl session: send commands, wait for output, answer the agent's questions */
@@ -786,7 +786,7 @@ export class BluetoothctlSession {
                 regex,
                 from,
                 resolve,
-                timer: setTimeout(() => {
+                timer: startTimeout(() => {
                     this.waiters = this.waiters.filter(w => w !== waiter);
                     resolve(null);
                 }, timeoutMs),
@@ -799,9 +799,9 @@ export class BluetoothctlSession {
     async close(): Promise<void> {
         if (!this.closed) {
             this.send('quit');
-            const timer = setTimeout(() => this.child.kill('SIGKILL'), 3000);
+            const timer = startTimeout(() => this.child.kill('SIGKILL'), 3000);
             await this.done;
-            clearTimeout(timer);
+            stopTimeout(timer);
         }
     }
 
@@ -809,7 +809,7 @@ export class BluetoothctlSession {
         for (const waiter of [...this.waiters]) {
             const match = this.output.slice(waiter.from).match(waiter.regex);
             if (match || this.closed) {
-                clearTimeout(waiter.timer);
+                stopTimeout(waiter.timer);
                 this.waiters = this.waiters.filter(w => w !== waiter);
                 waiter.resolve(match);
             }

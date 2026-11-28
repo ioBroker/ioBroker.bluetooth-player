@@ -239,6 +239,12 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) The settings are translated into all languages of ioBroker
+- (@GermanBluefox) Node.js 22.12 or newer is required (the mDNS library needs it)
+- (@GermanBluefox) All timers are the ones of the adapter: nothing runs on after the instance stopped
+
 ### 0.1.1 (2026-11-28)
 
 - (@GermanBluefox) Music Assistant (Sendspin): the end of a chunk with an early timestamp is no longer cut off (a short click)

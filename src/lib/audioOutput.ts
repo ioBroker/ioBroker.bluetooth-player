@@ -11,6 +11,7 @@ import { EventEmitter } from 'node:events';
 import { existsSync } from 'node:fs';
 
 import type { Logger } from './sendspin/types';
+import { startTimeout, stopTimeout } from './timers';
 
 export interface PcmFormat {
     sampleRate: number;
@@ -261,9 +262,8 @@ export class AudioSink extends EventEmitter<AudioSinkEvents> {
             } catch {
                 // ignore
             }
-            const timer = setTimeout(() => proc.kill('SIGKILL'), 1500);
-            timer.unref();
-            proc.once('close', () => clearTimeout(timer));
+            const timer = startTimeout(() => proc.kill('SIGKILL'), 1500, { unref: true });
+            proc.once('close', () => stopTimeout(timer));
             proc.kill('SIGTERM');
         }
     }

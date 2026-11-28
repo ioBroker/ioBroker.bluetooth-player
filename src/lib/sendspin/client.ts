@@ -29,6 +29,7 @@ import {
     sha256,
 } from './noise';
 import { SendspinTimeFilter } from './timeFilter';
+import { startTimeout, stopTimeout, startInterval, stopInterval, type Timer } from '../timers';
 import type {
     Logger,
     SendspinAudioChunk,
@@ -562,16 +563,16 @@ class SendspinConnection {
     private activeRoles: string[] = [];
     private admitted = false;
     private readonly timeFilter = new SendspinTimeFilter();
-    private timeTimer: NodeJS.Timeout | null = null;
+    private timeTimer: Timer | null = null;
     private stateSent = false;
     private format: SendspinAudioFormat | null = null;
     streamActive = false;
     private reassembly: { type: number; parts: Buffer[]; size: number } | null = null;
-    private handshakeTimer: NodeJS.Timeout | null = null;
-    private pingTimer: NodeJS.Timeout | null = null;
+    private handshakeTimer: Timer | null = null;
+    private pingTimer: Timer | null = null;
     private alive = true;
     private pairingIndex = 0;
-    private pairing: { psk: Buffer; timer: NodeJS.Timeout } | null = null;
+    private pairing: { psk: Buffer; timer: Timer } | null = null;
     private readonly log: Logger;
 
     constructor(
@@ -610,7 +611,7 @@ class SendspinConnection {
         this.ws.on('close', () => this.onClosed());
         this.ws.on('error', err => this.log.debug(`Sendspin: WebSocket error from ${this.remote}: ${err.message}`));
         this.ws.on('pong', () => (this.alive = true));
-        this.pingTimer = setInterval(() => {
+        this.pingTimer = startInterval(() => {
             if (!this.alive) {
                 this.log.debug(`Sendspin: no pong from ${this.remote}, dropping the connection`);
                 this.ws.terminate();
@@ -635,7 +636,7 @@ class SendspinConnection {
 
     private armHandshakeTimer(what: string): void {
         this.clearHandshakeTimer();
-        this.handshakeTimer = setTimeout(() => {
+        this.handshakeTimer = startTimeout(() => {
             this.log.debug(`Sendspin: timed out awaiting ${what} from ${this.remote}`);
             this.close();
         }, HANDSHAKE_TIMEOUT_MS);
@@ -643,7 +644,7 @@ class SendspinConnection {
 
     private clearHandshakeTimer(): void {
         if (this.handshakeTimer) {
-            clearTimeout(this.handshakeTimer);
+            stopTimeout(this.handshakeTimer);
             this.handshakeTimer = null;
         }
     }
@@ -1041,7 +1042,7 @@ class SendspinConnection {
         const psk = crypto.randomBytes(32);
         this.pairing = {
             psk,
-            timer: setTimeout(() => {
+            timer: startTimeout(() => {
                 this.log.warn('Sendspin: pairing timed out');
                 this.pairing = null;
             }, PAIRING_TIMEOUT_MS),
@@ -1074,7 +1075,7 @@ class SendspinConnection {
 
     private cancelPairing(): void {
         if (this.pairing) {
-            clearTimeout(this.pairing.timer);
+            stopTimeout(this.pairing.timer);
             this.pairing = null;
         }
     }
@@ -1099,7 +1100,7 @@ class SendspinConnection {
                 return;
             }
             this.sendJson('client/time', { client_transmitted: nowUs() });
-            this.timeTimer = setTimeout(tick, this.timeSyncInterval());
+            this.timeTimer = startTimeout(tick, this.timeSyncInterval());
         };
         tick();
     }
@@ -1335,7 +1336,7 @@ class SendspinConnection {
             // ignore
         }
         // give the close handshake a moment, then make sure the socket is gone
-        setTimeout(() => this.ws.terminate(), 2000).unref();
+        startTimeout(() => this.ws.terminate(), 2000, { unref: true });
         this.client.connectionClosed(this);
     }
 
@@ -1352,11 +1353,11 @@ class SendspinConnection {
         this.clearHandshakeTimer();
         this.cancelPairing();
         if (this.timeTimer) {
-            clearTimeout(this.timeTimer);
+            stopTimeout(this.timeTimer);
             this.timeTimer = null;
         }
         if (this.pingTimer) {
-            clearInterval(this.pingTimer);
+            stopInterval(this.pingTimer);
             this.pingTimer = null;
         }
     }

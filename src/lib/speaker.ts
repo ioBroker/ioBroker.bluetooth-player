@@ -20,6 +20,7 @@ import type { SendspinClient } from './sendspin/client';
 import type { Logger, SendspinGroupInfo, SendspinMetadata } from './sendspin/types';
 import { TEST_FORMAT, testChime } from './testTone';
 import { URL_FORMAT, UrlSource, type UrlTarget } from './urlSource';
+import { startTimeout, stopTimeout, sleep, type Timer } from './timers';
 
 export type SourceKind = 'url' | 'sendspin' | 'airplay' | 'test';
 
@@ -78,15 +79,13 @@ export interface SpeakerHooks {
 const AIRPLAY_PREBUFFER_MAX = 44100 * 4 * 2; // 2 s
 const MAX_PENDING_SECONDS = 2;
 
-const delay = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
-
 export class Speaker implements UrlTarget {
     readonly id: string;
     private owner: SourceKind | null = null;
     private sink: AudioSink | null = null;
     private sinkPromise: Promise<AudioSink | null> | null = null;
-    private idleTimer: NodeJS.Timeout | null = null;
-    private reopenTimer: NodeJS.Timeout | null = null;
+    private idleTimer: Timer | null = null;
+    private reopenTimer: Timer | null = null;
     private gain = 1;
     private playout: TimedPlayout | null = null;
     private airplayBuffer: Buffer[] = [];
@@ -369,7 +368,7 @@ export class Speaker implements UrlTarget {
                         break;
                     } catch (e) {
                         lastError = e as Error;
-                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        await sleep(1000);
                     }
                 }
                 if (lastError) {
@@ -398,7 +397,7 @@ export class Speaker implements UrlTarget {
         // The output died while playing (speaker switched off / disconnected): try to get it back
         this.update({ state: 'connecting', error: reason });
         if (!this.reopenTimer) {
-            this.reopenTimer = setTimeout(() => {
+            this.reopenTimer = startTimeout(() => {
                 this.reopenTimer = null;
                 if (!this.owner) {
                     return;
@@ -431,14 +430,14 @@ export class Speaker implements UrlTarget {
 
     private cancelIdle(): void {
         if (this.idleTimer) {
-            clearTimeout(this.idleTimer);
+            stopTimeout(this.idleTimer);
             this.idleTimer = null;
         }
     }
 
     private scheduleIdle(): void {
         this.cancelIdle();
-        this.idleTimer = setTimeout(
+        this.idleTimer = startTimeout(
             () => {
                 this.idleTimer = null;
                 if (!this.owner && !this.announcing) {
@@ -485,13 +484,13 @@ export class Speaker implements UrlTarget {
             // stay about 300 ms ahead of the playback, like a stream
             const wait = start + i * 100 - 300 - Date.now();
             if (wait > 0) {
-                await delay(wait);
+                await sleep(wait);
             }
         }
         // the output buffer still has to play
         const rest = start + (pcm.length / bytesPerSecond) * 1000 + this.output.latencyMs - Date.now();
         if (rest > 0) {
-            await delay(rest);
+            await sleep(rest);
         }
         if (this.owner !== 'test') {
             return 'interrupted by another source';
@@ -595,7 +594,7 @@ export class Speaker implements UrlTarget {
             let written = 0;
             let started = 0;
             let done = false;
-            let rest: NodeJS.Timeout | null = null;
+            let rest: Timer | null = null;
             const target: UrlTarget = {
                 id: `${this.id}-announcement`,
                 writeUrl: (pcm: Buffer): boolean => {
@@ -622,22 +621,22 @@ export class Speaker implements UrlTarget {
                         };
                         sink.once('drain', go);
                         sink.once('closed', go);
-                        setTimeout(go, 5000).unref();
+                        startTimeout(go, 5000, { unref: true });
                     }),
             };
             const source = new UrlSource(input.url, [target], input.ffmpegPath, this.log, {
                 data: input.data,
                 format: sink.format,
             });
-            const limit = setTimeout(() => source.stop('longer than 5 minutes'), ANNOUNCEMENT_MAX_MS);
+            const limit = startTimeout(() => source.stop('longer than 5 minutes'), ANNOUNCEMENT_MAX_MS);
             const finish = (error: string): void => {
                 if (done) {
                     return;
                 }
                 done = true;
-                clearTimeout(limit);
+                stopTimeout(limit);
                 if (rest) {
-                    clearTimeout(rest);
+                    stopTimeout(rest);
                 }
                 source.stop(error || 'end of stream');
                 resolve(error);
@@ -651,7 +650,7 @@ export class Speaker implements UrlTarget {
                 } else {
                     // the output still plays what it got
                     const wait = started + (written / sink.bytesPerSecond) * 1000 + this.output.latencyMs - Date.now();
-                    rest = setTimeout(() => finish(''), Math.max(0, wait));
+                    rest = startTimeout(() => finish(''), Math.max(0, wait));
                 }
             });
             source.start().catch((e: Error) => finish(e.message));
@@ -692,7 +691,7 @@ export class Speaker implements UrlTarget {
             };
             sink.once('drain', done);
             sink.once('closed', done);
-            setTimeout(done, 5000).unref();
+            startTimeout(done, 5000, { unref: true });
         });
     }
 
@@ -849,7 +848,7 @@ export class Speaker implements UrlTarget {
         this.abortAnnouncement?.('stopped');
         this.cancelIdle();
         if (this.reopenTimer) {
-            clearTimeout(this.reopenTimer);
+            stopTimeout(this.reopenTimer);
             this.reopenTimer = null;
         }
         this.playout?.stop();

@@ -46,8 +46,8 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
-        # the adapter needs Linux (BlueZ)
-        os: [ubuntu-latest]
+        # Bluetooth needs Linux (BlueZ); on Windows and macOS the adapter must start and report that
+        os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
       - uses: ioBroker/testing-action-adapter@v1

@@ -23,6 +23,7 @@ import { Speaker, type SpeakerStatus } from './lib/speaker';
 import { type CheckContext, checkAirPlay, checkAll, checkAudio, checkBluetooth, checkFfmpeg } from './lib/checks';
 import { type SetupReport, SystemSetup } from './lib/systemSetup';
 import { URL_FORMAT, UrlSource } from './lib/urlSource';
+import { releaseAdapterTimers, startTimeout, stopTimeout, useAdapterTimers } from './lib/timers';
 
 const pkg = require('../package.json') as { version: string };
 
@@ -290,6 +291,8 @@ class BluetoothPlayer extends utils.Adapter {
 
     constructor(options: Partial<utils.AdapterOptions> = {}) {
         super({ ...options, name: 'bluetooth-player' });
+        // the library classes (speakers, Sendspin, AirPlay, ...) use the timers of the adapter
+        useAdapterTimers(this);
         this.on('ready', () => this.onReady());
         this.on('stateChange', (id, state) => this.onStateChange(id, state));
         this.on('message', obj => this.onMessage(obj));
@@ -1326,6 +1329,8 @@ class BluetoothPlayer extends utils.Adapter {
 
     private onUnload(callback: () => void): void {
         this.unloading = true;
+        // the adapter starts no timers any more, but the cleanup needs them (kill a process that does not end)
+        releaseAdapterTimers();
         const done = (): void => {
             try {
                 callback();
@@ -1333,7 +1338,7 @@ class BluetoothPlayer extends utils.Adapter {
                 // ignore
             }
         };
-        const timeout = setTimeout(done, 4000);
+        const timeout = startTimeout(done, 4000);
         void (async () => {
             try {
                 if (this.pollTimer) {
@@ -1357,7 +1362,7 @@ class BluetoothPlayer extends utils.Adapter {
                     await this.writeSendspinState();
                 }
             } finally {
-                clearTimeout(timeout);
+                stopTimeout(timeout);
                 done();
             }
         })();
