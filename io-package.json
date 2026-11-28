@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "bluetooth-player",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "news": {
+      "0.1.1": {
+        "en": "Music Assistant (Sendspin): the end of a chunk with an early timestamp is no longer cut off (a short click)",
+        "de": "Music Assistant (Sendspin): Das Ende eines frühen Zeitstempels ist nicht mehr weg (kurzer Klick)",
+        "ru": "Music Assistant (Sendspin): конец фрагмента с ранней отметкой времени больше не обрезается (короткий щелчок)",
+        "pt": "Music Assistant (Sendspin): o final de um bloco com data e hora não é mais cortado (um clique)",
+        "nl": "Muziekassistent (Sendspin): het einde van een stuk met een vroege tijdstempel wordt niet langer onderbroken (een korte klik)",
+        "fr": "Music Assistant (Sendspin) : la fin d'un morceau horodaté en avance n'est plus coupée (un clic court)",
+        "it": "Music Assistant (Sendspin): la fine di un pezzo con data anticipata non è più interrotta (un breve clic)",
+        "es": "Music Assistant (Sendspin): el final de un fragmento con una fecha temprana ya no se corta (un clic corto)",
+        "pl": "Asystent muzyczny (Sendspin): koniec fragmentu z wczesnym znacznikiem czasu nie jest już odcinany (krótkie kliknięcie)",
+        "uk": "Музичний помічник (Sendspin): кінець шматка з ранньою міткою часу більше не відрізається (короткий клік)",
+        "zh-cn": "音乐助手（Sendspin）：带有早期时间戳的区块的结尾不再被切断（短按）"
+      },
       "0.1.0": {
         "en": "Added announcements (state `announce`, `control.announce` and the message `announce`), e.g. for sayit: they play over the current playback, which continues afterwards\nThe check buttons show their result in a dialog with a copy button (admin 7.7.31 or newer)",
         "de": "Ankündigungen hinzugefügt (Status `announce`, `control.announce` und `announce`), z. B. für sayit: sie überspielen das aktuelle Playback, das danach fortgesetzt wird\nDie Häkchen zeigen ihr Ergebnis in einem Kopierdialog an (Admin 7.7.31 oder neuer)",
