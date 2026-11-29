@@ -83,7 +83,7 @@
       "zh-cn": "在蓝牙音箱上播放网络电台/任意 URL、Music Assistant（Sendspin）和 AirPlay"
     },
     "authors": [
-      "ioBroker"
+      "Denis Haev <dogafox@gmail.com>"
     ],
     "licenseInformation": {
       "license": "MIT",

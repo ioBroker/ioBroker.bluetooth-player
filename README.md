@@ -239,6 +239,10 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) Added the email address of the author to io-package.json (#1)
+
 ### 0.1.3 (2026-11-28)
 
 - (@GermanBluefox) The package declares Linux as its only operating system (package.json "os"), the tests run on Linux
