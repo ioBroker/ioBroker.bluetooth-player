@@ -3,7 +3,7 @@
     "name": "bluetooth-player",
     "version": "0.1.4",
     "news": {
-      "NEXT": {
+      "0.1.5": {
         "en": "Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8",
         "de": "Version 0.1.4 wurde nicht veröffentlicht, ihre Änderungen kommen mit dieser Version. Die Integrationstests laufen jetzt auch mit js-controller 8",
         "ru": "Версия 0.1.4 не была опубликована, её изменения входят в эту версию. Интеграционные тесты теперь работают и с js-controller 8",
