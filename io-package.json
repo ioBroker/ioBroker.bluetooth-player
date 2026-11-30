@@ -1,9 +1,9 @@
 {
   "common": {
     "name": "bluetooth-player",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "news": {
-      "NEXT": {
+      "0.1.4": {
         "en": "The states url and control.url have the role media.url: spotify-connect, airplay-receiver and webradio offer the speakers as a target\nAdded the email address of the author to io-package.json (#1)",
         "de": "Die States url und control.url haben die Rolle media.url: spotify-connect, airplay-receiver und webradio bieten die Lautsprecher als Ziel an\nDie E-Mail-Adresse des Autors ist in io-package.json eingetragen (#1)",
         "ru": "Состояния url и control.url имеют роль media.url: spotify-connect, airplay-receiver и webradio предлагают колонки как цель\nВ io-package.json добавлен адрес электронной почты автора (#1)",
