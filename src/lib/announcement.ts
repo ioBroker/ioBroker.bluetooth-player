@@ -6,7 +6,7 @@
  *  - a URL or a local file that ffmpeg reads: `http://192.168.1.10:8082/sounds/gong.mp3`
  *  - JSON: `{"url": "...", "volume": 70}`, or `{"file": "/sayit.0/tts.mp3"}` for a file of the ioBroker
  *    file storage (read by the adapter, so no web server is needed), and for control.announce
- *    `"speakers": ["Kitchen", "F4:B6:88:8B:24:3C"]` (default: all speakers)
+ *    `"speakers": ["Kitchen", "AA:BB:CC:DD:EE:FF"]` (default: all speakers)
  */
 
 export interface AnnouncementRequest {

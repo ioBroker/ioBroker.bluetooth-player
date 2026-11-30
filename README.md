@@ -170,6 +170,10 @@ For several speakers at once:
 | `control.stop`     | Stops all speakers                                             |
 | `control.volume`   | Sets the volume of all speakers                                |
 
+`speakers.<id>.url` and `control.url` have the role `media.url`. Adapters that send a stream to
+players, like spotify-connect, airplay-receiver or webradio, offer these states as a target, so a
+Bluetooth speaker can play Spotify, AirPlay or a radio station of these adapters.
+
 From scripts:
 
 ```js
@@ -203,7 +207,7 @@ Write to `speakers.<id>.announce` (or `control.announce` for all speakers):
 - or JSON: `{"url": "...", "volume": 60}` or `{"file": "/sayit.0/tts.mp3"}` for a file of the ioBroker file
   storage. The adapter reads the file itself, so no web server is needed, also not on a slave host.
   `volume` (0–100) is the volume of the announcement; without it, the volume of the speaker is used.
-  For `control.announce`: `"speakers": ["Kitchen", "F4:B6:88:8B:24:3C"]`, default all speakers.
+  For `control.announce`: `"speakers": ["Kitchen", "AA:BB:CC:DD:EE:FF"]`, default all speakers.
 
 **sayit** has the output type _Bluetooth speakers (bluetooth-player)_: select the instance (all speakers)
 or one speaker. sayit generates the text and the adapter plays it with the volume of sayit (`tts.volume`).
@@ -241,6 +245,7 @@ shows what is installed.
 -->
 ### **WORK IN PROGRESS**
 
+- (@GermanBluefox) The states `url` and `control.url` have the role `media.url`: spotify-connect, airplay-receiver and webradio offer the speakers as a target
 - (@GermanBluefox) Added the email address of the author to io-package.json (#1)
 
 ### 0.1.3 (2026-11-28)

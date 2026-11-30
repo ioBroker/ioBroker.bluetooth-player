@@ -124,7 +124,7 @@ const SPEAKER_STATES: Record<string, StateDefinition> = {
         common: {
             name: 'Play URL (internet radio, mp3, m3u/pls playlist, ...). Empty = stop',
             type: 'string',
-            role: 'text.url',
+            role: 'media.url',
             read: true,
             write: true,
             def: '',

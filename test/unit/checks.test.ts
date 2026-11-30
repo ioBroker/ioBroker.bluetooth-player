@@ -36,7 +36,7 @@ describe('Test sound', () => {
 
 describe('bluez-alsa outputs', () => {
     const listing = [
-        'bluealsa:DEV=F4:B6:88:8B:24:3C,PROFILE=a2dp,SRV=org.bluealsa',
+        'bluealsa:DEV=AA:BB:CC:DD:EE:FF,PROFILE=a2dp,SRV=org.bluealsa',
         '    Poly Sync 20-M, trusted audio-card, playback',
         '    A2DP (SBC): S16_LE 2 channels 48000 Hz',
         'bluealsa:SRV=org.bluealsa,DEV=11:22:33:44:55:66,PROFILE=sco',
@@ -44,7 +44,7 @@ describe('bluez-alsa outputs', () => {
     ].join('\n');
 
     it('finds the A2DP output of a speaker, in any order of the fields', () => {
-        assert.equal(hasBluealsaA2dp(listing, 'f4:b6:88:8b:24:3c'), true);
+        assert.equal(hasBluealsaA2dp(listing, 'aa:bb:cc:dd:ee:ff'), true);
         assert.equal(
             hasBluealsaA2dp('bluealsa:SRV=org.bluealsa,PROFILE=a2dp,DEV=AA:BB:CC:DD:EE:FF', 'AA:BB:CC:DD:EE:FF'),
             true,
@@ -53,7 +53,7 @@ describe('bluez-alsa outputs', () => {
 
     it('ignores other profiles and other devices', () => {
         assert.equal(hasBluealsaA2dp(listing, '11:22:33:44:55:66'), false);
-        assert.equal(hasBluealsaA2dp(listing, 'AA:BB:CC:DD:EE:FF'), false);
+        assert.equal(hasBluealsaA2dp(listing, '00:11:22:33:44:55'), false);
     });
 });
 

@@ -4,7 +4,7 @@ import path from 'node:path';
 import { BluetoothctlSession } from '../../build/lib/bluetooth.js';
 
 const FAKE = path.join(process.cwd(), 'test', 'fixtures', 'fake-bluetoothctl.cjs');
-const MAC = 'F4:B6:88:8B:24:3C';
+const MAC = 'AA:BB:CC:DD:EE:FF';
 const log = {
     debug: (): void => undefined,
     info: (): void => undefined,

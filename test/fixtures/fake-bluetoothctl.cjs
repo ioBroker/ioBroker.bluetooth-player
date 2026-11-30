@@ -1,6 +1,6 @@
 // Simulates an interactive bluetoothctl session for the tests (colours, prompts, agent questions)
 const readline = require('node:readline');
-const MAC = 'F4:B6:88:8B:24:3C';
+const MAC = 'AA:BB:CC:DD:EE:FF';
 const out = text => process.stdout.write(text);
 const prompt = () => out('\x1b[0;94m[bluetooth]\x1b[0m# ');
 out('Agent registered\n');
