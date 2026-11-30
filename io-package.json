@@ -3,6 +3,19 @@
     "name": "bluetooth-player",
     "version": "0.1.4",
     "news": {
+      "NEXT": {
+        "en": "Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8",
+        "de": "Version 0.1.4 wurde nicht veröffentlicht, ihre Änderungen kommen mit dieser Version. Die Integrationstests laufen jetzt auch mit js-controller 8",
+        "ru": "Версия 0.1.4 не была опубликована, её изменения входят в эту версию. Интеграционные тесты теперь работают и с js-controller 8",
+        "pt": "A versão 0.1.4 não foi publicada, as suas alterações vêm com esta versão. Os testes de integração agora também funcionam com o js-controller 8",
+        "nl": "Versie 0.1.4 is niet gepubliceerd, de wijzigingen ervan komen met deze versie. De integratietests werken nu ook met js-controller 8",
+        "fr": "La version 0.1.4 n'a pas été publiée, ses modifications arrivent avec cette version. Les tests d'intégration fonctionnent désormais aussi avec js-controller 8",
+        "it": "La versione 0.1.4 non è stata pubblicata, le sue modifiche arrivano con questa versione. I test di integrazione ora funzionano anche con js-controller 8",
+        "es": "La versión 0.1.4 no se publicó, sus cambios llegan con esta versión. Las pruebas de integración ahora también funcionan con js-controller 8",
+        "pl": "Wersja 0.1.4 nie została opublikowana, jej zmiany są w tej wersji. Testy integracyjne działają teraz także z js-controller 8",
+        "uk": "Версію 0.1.4 не було опубліковано, її зміни входять до цієї версії. Інтеграційні тести тепер працюють і з js-controller 8",
+        "zh-cn": "0.1.4 版未发布，其更改包含在此版本中。集成测试现在也可在 js-controller 8 下运行"
+      },
       "0.1.4": {
         "en": "The states url and control.url have the role media.url: spotify-connect, airplay-receiver and webradio offer the speakers as a target\nAdded the email address of the author to io-package.json (#1)",
         "de": "Die States url und control.url haben die Rolle media.url: spotify-connect, airplay-receiver und webradio bieten die Lautsprecher als Ziel an\nDie E-Mail-Adresse des Autors ist in io-package.json eingetragen (#1)",
