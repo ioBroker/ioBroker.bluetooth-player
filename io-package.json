@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "bluetooth-player",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "news": {
       "0.1.5": {
         "en": "Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8",
