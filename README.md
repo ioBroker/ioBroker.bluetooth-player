@@ -246,9 +246,6 @@ shows what is installed.
 ### 0.1.5 (2026-11-30)
 
 - (@GermanBluefox) Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8 (@iobroker/testing 6.3.4)
-
-### 0.1.4 (2026-11-30)
-
 - (@GermanBluefox) The states `url` and `control.url` have the role `media.url`: spotify-connect, airplay-receiver and webradio offer the speakers as a target
 - (@GermanBluefox) Added the email address of the author to io-package.json (#1)
 
