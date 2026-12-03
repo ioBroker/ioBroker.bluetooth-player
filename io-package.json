@@ -4,30 +4,17 @@
     "version": "0.1.5",
     "news": {
       "0.1.5": {
-        "en": "Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8",
-        "de": "Version 0.1.4 wurde nicht veröffentlicht, ihre Änderungen kommen mit dieser Version. Die Integrationstests laufen jetzt auch mit js-controller 8",
-        "ru": "Версия 0.1.4 не была опубликована, её изменения входят в эту версию. Интеграционные тесты теперь работают и с js-controller 8",
-        "pt": "A versão 0.1.4 não foi publicada, as suas alterações vêm com esta versão. Os testes de integração agora também funcionam com o js-controller 8",
-        "nl": "Versie 0.1.4 is niet gepubliceerd, de wijzigingen ervan komen met deze versie. De integratietests werken nu ook met js-controller 8",
-        "fr": "La version 0.1.4 n'a pas été publiée, ses modifications arrivent avec cette version. Les tests d'intégration fonctionnent désormais aussi avec js-controller 8",
-        "it": "La versione 0.1.4 non è stata pubblicata, le sue modifiche arrivano con questa versione. I test di integrazione ora funzionano anche con js-controller 8",
-        "es": "La versión 0.1.4 no se publicó, sus cambios llegan con esta versión. Las pruebas de integración ahora también funcionan con js-controller 8",
-        "pl": "Wersja 0.1.4 nie została opublikowana, jej zmiany są w tej wersji. Testy integracyjne działają teraz także z js-controller 8",
-        "uk": "Версію 0.1.4 не було опубліковано, її зміни входять до цієї версії. Інтеграційні тести тепер працюють і з js-controller 8",
-        "zh-cn": "0.1.4 版未发布，其更改包含在此版本中。集成测试现在也可在 js-controller 8 下运行"
-      },
-      "0.1.4": {
-        "en": "The states url and control.url have the role media.url: spotify-connect, airplay-receiver and webradio offer the speakers as a target\nAdded the email address of the author to io-package.json (#1)",
-        "de": "Die States url und control.url haben die Rolle media.url: spotify-connect, airplay-receiver und webradio bieten die Lautsprecher als Ziel an\nDie E-Mail-Adresse des Autors ist in io-package.json eingetragen (#1)",
-        "ru": "Состояния url и control.url имеют роль media.url: spotify-connect, airplay-receiver и webradio предлагают колонки как цель\nВ io-package.json добавлен адрес электронной почты автора (#1)",
-        "pt": "Os estados url e control.url têm a função media.url: spotify-connect, airplay-receiver e webradio oferecem os alto-falantes como destino\nAdicionado o endereço de e-mail do autor ao io-package.json (#1)",
-        "nl": "De states url en control.url hebben de rol media.url: spotify-connect, airplay-receiver en webradio bieden de luidsprekers als doel aan\nHet e-mailadres van de auteur is toegevoegd aan io-package.json (#1)",
-        "fr": "Les états url et control.url ont le rôle media.url : spotify-connect, airplay-receiver et webradio proposent les enceintes comme cible\nAjout de l'adresse e-mail de l'auteur dans io-package.json (#1)",
-        "it": "Gli stati url e control.url hanno il ruolo media.url: spotify-connect, airplay-receiver e webradio offrono gli altoparlanti come destinazione\nAggiunto l'indirizzo e-mail dell'autore in io-package.json (#1)",
-        "es": "Los estados url y control.url tienen el rol media.url: spotify-connect, airplay-receiver y webradio ofrecen los altavoces como destino\nSe añadió la dirección de correo electrónico del autor a io-package.json (#1)",
-        "pl": "Stany url i control.url mają rolę media.url: spotify-connect, airplay-receiver i webradio oferują głośniki jako cel\nDodano adres e-mail autora do io-package.json (#1)",
-        "uk": "Стани url і control.url мають роль media.url: spotify-connect, airplay-receiver і webradio пропонують колонки як ціль\nДо io-package.json додано адресу електронної пошти автора (#1)",
-        "zh-cn": "状态 url 和 control.url 的角色为 media.url：spotify-connect、airplay-receiver 和 webradio 可将扬声器作为播放目标\n在 io-package.json 中添加了作者的电子邮件地址 (#1)"
+        "en": "Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8\nThe states url and control.url have the role media.url: spotify-connect, airplay-receiver and webradio offer the speakers as a target\nAdded the email address of the author to io-package.json (#1)",
+        "de": "Version 0.1.4 wurde nicht veröffentlicht, ihre Änderungen kommen mit dieser Version. Die Integrationstests laufen jetzt auch mit js-controller 8\nDie States url und control.url haben die Rolle media.url: spotify-connect, airplay-receiver und webradio bieten die Lautsprecher als Ziel an\nDie E-Mail-Adresse des Autors ist in io-package.json eingetragen (#1)",
+        "ru": "Версия 0.1.4 не была опубликована, её изменения входят в эту версию. Интеграционные тесты теперь работают и с js-controller 8\nСостояния url и control.url имеют роль media.url: spotify-connect, airplay-receiver и webradio предлагают колонки как цель\nВ io-package.json добавлен адрес электронной почты автора (#1)",
+        "pt": "A versão 0.1.4 não foi publicada, as suas alterações vêm com esta versão. Os testes de integração agora também funcionam com o js-controller 8\nOs estados url e control.url têm a função media.url: spotify-connect, airplay-receiver e webradio oferecem os alto-falantes como destino\nAdicionado o endereço de e-mail do autor ao io-package.json (#1)",
+        "nl": "Versie 0.1.4 is niet gepubliceerd, de wijzigingen ervan komen met deze versie. De integratietests werken nu ook met js-controller 8\nDe states url en control.url hebben de rol media.url: spotify-connect, airplay-receiver en webradio bieden de luidsprekers als doel aan\nHet e-mailadres van de auteur is toegevoegd aan io-package.json (#1)",
+        "fr": "La version 0.1.4 n'a pas été publiée, ses modifications arrivent avec cette version. Les tests d'intégration fonctionnent désormais aussi avec js-controller 8\nLes états url et control.url ont le rôle media.url : spotify-connect, airplay-receiver et webradio proposent les enceintes comme cible\nAjout de l'adresse e-mail de l'auteur dans io-package.json (#1)",
+        "it": "La versione 0.1.4 non è stata pubblicata, le sue modifiche arrivano con questa versione. I test di integrazione ora funzionano anche con js-controller 8\nGli stati url e control.url hanno il ruolo media.url: spotify-connect, airplay-receiver e webradio offrono gli altoparlanti come destinazione\nAggiunto l'indirizzo e-mail dell'autore in io-package.json (#1)",
+        "es": "La versión 0.1.4 no se publicó, sus cambios llegan con esta versión. Las pruebas de integración ahora también funcionan con js-controller 8\nLos estados url y control.url tienen el rol media.url: spotify-connect, airplay-receiver y webradio ofrecen los altavoces como destino\nSe añadió la dirección de correo electrónico del autor a io-package.json (#1)",
+        "pl": "Wersja 0.1.4 nie została opublikowana, jej zmiany są w tej wersji. Testy integracyjne działają teraz także z js-controller 8\nStany url i control.url mają rolę media.url: spotify-connect, airplay-receiver i webradio oferują głośniki jako cel\nDodano adres e-mail autora do io-package.json (#1)",
+        "uk": "Версію 0.1.4 не було опубліковано, її зміни входять до цієї версії. Інтеграційні тести тепер працюють і з js-controller 8\nСтани url і control.url мають роль media.url: spotify-connect, airplay-receiver і webradio пропонують колонки як ціль\nДо io-package.json додано адресу електронної пошти автора (#1)",
+        "zh-cn": "0.1.4 版未发布，其更改包含在此版本中。集成测试现在也可在 js-controller 8 下运行\n状态 url 和 control.url 的角色为 media.url：spotify-connect、airplay-receiver 和 webradio 可将扬声器作为播放目标\n在 io-package.json 中添加了作者的电子邮件地址 (#1)"
       },
       "0.1.3": {
         "en": "The package declares Linux as its only operating system (package.json \"os\"), the tests run on Linux",

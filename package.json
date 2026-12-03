@@ -38,7 +38,6 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "prepublishOnly": "npm run build",
     "test:unit": "mocha test/unit/*.test.ts --exit",
     "test:integration": "mocha test/integration.ts --exit",
     "test:package": "mocha test/testPackageFiles.ts --exit",
