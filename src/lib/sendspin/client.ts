@@ -968,8 +968,13 @@ class SendspinConnection {
         this.activities = activities;
         if (Array.isArray(payload.active_roles)) {
             this.activeRoles = payload.active_roles.filter((r: unknown) => typeof r === 'string');
-        } else if (!activities.includes('playback')) {
-            this.activeRoles = [];
+        } else {
+            // active_roles persists across activations that omit it (e.g. activities: [] on stop), it is
+            // only dropped when the connection is no longer playback-capable
+            const playbackCapable = [...activities, 'playback'].every(a => allowed.includes(a));
+            if (!playbackCapable) {
+                this.activeRoles = [];
+            }
         }
         const first = this.phase === 'activate';
         this.phase = 'active';
