@@ -243,7 +243,7 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.6 (2026-12-05)
 
 - (@GermanBluefox) Sendspin: playback works again after stop (active roles are kept when server/activate omits them) (#8)
 - (@GermanBluefox) Dependencies were updated, Dependabot waits 7 days for new versions and skips major updates of TypeScript and @types/node (#5)

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "bluetooth-player",
-    "version": "0.1.5",
+    "version": "0.1.6",
     "news": {
+      "0.1.6": {
+        "en": "Sendspin: playback works again after stop (active roles are kept when server/activate omits them) (#8)\nDependencies were updated, Dependabot waits 7 days for new versions and skips major updates of TypeScript and @types/node (#5)",
+        "de": "Sendspin: Nach Stopp läuft die Wiedergabe wieder (aktive Rollen bleiben bei Server/Activate) (#8)\nDependabot wartet 7 Tage auf neue Versionen und überspringt wichtige Updates von TypeScript und @types /node (#5)",
+        "ru": "Sendspin: воспроизведение снова работает после остановки (активные роли сохраняются, если server/activate их пропускает) (#8)\nЗависимости были обновлены, Dependabot ждет выхода новых версий 7 дней и пропускает основные обновления TypeScript и @types /node (#5)",
+        "pt": "Sendspin: a reprodução recomeça após parar (quando o servidor/activate as omite) (#8)\nDependabot espera 7 dias por novas versões e ignora grandes atualizações do TypeScript e @types /node (#5)",
+        "nl": "Sendspin: het afspelen werkt weer na het stoppen (actieve rollen blijven behouden wanneer de server/activate ze weglaat) (#8)\nDe afhankelijkheden zijn bijgewerkt. Dependabot wacht 7 dagen op nieuwe versies en slaat belangrijke updates van TypeScript en @types /node over (#5)",
+        "fr": "Sendspin : la lecture redémarre après l'arrêt (les rôles actifs sont conservés si Server/Activate les omet) (#8)\nLes dépendances ont été mises à jour, Dependabot attend 7 jours et ignore les mises à jour majeures de TypeScript et @types /node (#5)",
+        "it": "Sendspin: la riproduzione riprende dopo lo stop (i ruoli attivi sono omessi dal server/activate) (#8)\nDependabot attende 7 giorni per le nuove versioni e salta i principali aggiornamenti di TypeScript e @types /node (#5)",
+        "es": "Sendspin: la reproducción vuelve a funcionar tras parar (los roles activos se mantienen cuando el servidor/activar los omite) (#8)\nSe actualizaron las dependencias, el Dependabot espera 7 días a las nuevas versiones y se salta las principales de TypeScript y @types /node (#5)",
+        "pl": "Sendspin: odtwarzanie działa ponownie po zatrzymaniu (aktywne role są zachowywane, gdy serwer/aktywacja je pomija) (#8)\nZależności zostały zaktualizowane, Dependabot czeka 7 dni na nowe wersje i pomija główne aktualizacje TypeScript i @types /node (#5)",
+        "uk": "Sendspin: відтворення знову працює після зупинки (активні ролі зберігаються, коли сервер/активація їх опускає) (#8)\nЗалежності були оновлені, Dependabot чекає 7 днів на нові версії та пропускає основні оновлення TypeScript та @types /node (#5)",
+        "zh-cn": "Sendspin：停止后恢复播放（当服务器/激活程序省略活动角色时，这些角色会被保留）(#8)\n依赖项已更新，Dependabot 等待 7 天才发布新版本并跳过 TypeScript 和 @types /node 的主要更新 (#5)"
+      },
       "0.1.5": {
         "en": "Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8\nThe states url and control.url have the role media.url: spotify-connect, airplay-receiver and webradio offer the speakers as a target\nAdded the email address of the author to io-package.json (#1)",
         "de": "Version 0.1.4 wurde nicht veröffentlicht, ihre Änderungen kommen mit dieser Version. Die Integrationstests laufen jetzt auch mit js-controller 8\nDie States url und control.url haben die Rolle media.url: spotify-connect, airplay-receiver und webradio bieten die Lautsprecher als Ziel an\nDie E-Mail-Adresse des Autors ist in io-package.json eingetragen (#1)",

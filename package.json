@@ -1,6 +1,6 @@
 {
   "name": "iobroker.bluetooth-player",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Plays internet radio / any URL, AirPlay and Music Assistant (Sendspin protocol, like Third Reality speakers) on one or more Bluetooth speakers.",
   "author": "Denis Haev <dogafox@gmail.com>",
   "license": "MIT",
