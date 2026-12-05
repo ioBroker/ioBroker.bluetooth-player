@@ -22,7 +22,7 @@
     "linux"
   ],
   "dependencies": {
-    "@homebridge/ciao": "^1.4.1",
+    "@homebridge/ciao": "^1.4.2",
     "@iobroker/adapter-core": "^3.4.3",
     "ws": "^8.23.1"
   },
