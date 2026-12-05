@@ -243,6 +243,10 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) Sendspin: playback works again after stop (active roles are kept when server/activate omits them) (#8)
+
 ### 0.1.5 (2026-11-30)
 
 - (@GermanBluefox) Version 0.1.4 was not published, its changes come with this version. The integration tests now also run with js-controller 8 (@iobroker/testing 6.3.4)
