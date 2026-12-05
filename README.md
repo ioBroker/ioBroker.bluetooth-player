@@ -246,6 +246,7 @@ shows what is installed.
 ### **WORK IN PROGRESS**
 
 - (@GermanBluefox) Sendspin: playback works again after stop (active roles are kept when server/activate omits them) (#8)
+- (@GermanBluefox) Dependencies were updated, Dependabot waits 7 days for new versions and skips major updates of TypeScript and @types/node (#5)
 
 ### 0.1.5 (2026-11-30)
 
