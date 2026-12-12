@@ -85,6 +85,8 @@ export type SendspinControllerCommand =
     | 'switch';
 
 export interface Logger {
+    /** The log level of the instance (ioBroker logger), if known */
+    readonly level?: string;
     debug(msg: string): void;
     info(msg: string): void;
     warn(msg: string): void;

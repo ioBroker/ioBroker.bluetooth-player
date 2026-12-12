@@ -857,7 +857,8 @@ class SendspinConnection {
 
     private onJson(message: JsonMessage, receivedUs: number): void {
         const { type, payload } = message;
-        if (process.env.SENDSPIN_TRACE && type !== 'server/time') {
+        // every message (but the frequent clock sync) at the log level "silly" of the instance
+        if (this.log.level === 'silly' && type !== 'server/time') {
             this.log.debug(`Sendspin <- ${type} ${JSON.stringify(payload)}`);
         }
         if (this.phase === 'hello') {

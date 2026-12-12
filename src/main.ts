@@ -28,6 +28,7 @@ import { SENDSPIN_DEFAULT_PORT, SendspinClient } from './lib/sendspin/client';
 import type { SendspinPersistedState } from './lib/sendspin/types';
 import { Speaker, type SpeakerStatus } from './lib/speaker';
 import { type CheckContext, checkAirPlay, checkAll, checkAudio, checkBluetooth, checkFfmpeg } from './lib/checks';
+import { planDeletion } from './lib/cleanup';
 import { type SetupReport, SystemSetup } from './lib/systemSetup';
 import { URL_FORMAT, UrlSource } from './lib/urlSource';
 import { releaseAdapterTimers, startTimeout, stopTimeout, useAdapterTimers } from './lib/timers';
@@ -163,7 +164,7 @@ const SPEAKER_STATES: Record<string, StateDefinition> = {
         common: {
             name: 'Output delay for Music Assistant sync (latency of the Bluetooth chain)',
             type: 'number',
-            role: 'level.delay',
+            role: 'level.timer',
             unit: 'ms',
             min: 0,
             max: 5000,
@@ -177,7 +178,8 @@ const SPEAKER_STATES: Record<string, StateDefinition> = {
         common: {
             name: 'Music Assistant connected',
             type: 'boolean',
-            role: 'indicator.connected',
+            // the connection to the server: indicator.connected is for instances only, indicator.reachable is deprecated
+            role: 'indicator',
             read: true,
             write: false,
             def: false,
@@ -441,7 +443,7 @@ class BluetoothPlayer extends utils.Adapter {
             const id = row.id.split('.').pop()!;
             if (!wanted.has(id)) {
                 this.log.info(`Removing objects of the speaker ${id} (no longer configured)`);
-                await this.delObjectAsync(`speakers.${id}`, { recursive: true });
+                await this.deleteObjects(`speakers.${id}`);
             }
         }
         await this.extendObject('speakers', { type: 'folder', common: { name: 'Speakers' }, native: {} });
@@ -459,8 +461,8 @@ class BluetoothPlayer extends utils.Adapter {
                     native: {},
                 });
             } else {
-                await this.delObjectAsync(`${base}.sendspin`, { recursive: true }).catch(() => undefined);
-                await this.delObjectAsync(`${base}.outputDelay`).catch(() => undefined);
+                await this.deleteObjects(`${base}.sendspin`);
+                await this.deleteObjects(`${base}.outputDelay`);
             }
             for (const [key, def] of Object.entries(SPEAKER_STATES)) {
                 if (def.sendspin && !row.sendspin) {
@@ -474,6 +476,39 @@ class BluetoothPlayer extends utils.Adapter {
             }
             await this.setState(`${base}.mac`, { val: row.mac, ack: true });
             await this.setState(`${base}.name`, { val: row.name, ack: true });
+        }
+    }
+
+    /**
+     * Deletes an object with everything below it, but keeps the states that other adapters have settings for
+     * (`common.custom`, e.g. history, sql or influxdb: they would be lost for good) and the objects above them
+     *
+     * @param id the object, without the namespace
+     */
+    private async deleteObjects(id: string): Promise<void> {
+        const fullId = `${this.namespace}.${id}`;
+        try {
+            const objects: Record<string, ioBroker.Object> = await this.getForeignObjectsAsync(`${fullId}.*`);
+            const own = await this.getForeignObjectAsync(fullId);
+            if (own) {
+                objects[fullId] = own;
+            }
+            if (!Object.keys(objects).length) {
+                return;
+            }
+            const plan = planDeletion(fullId, objects);
+            if (plan.all) {
+                await this.delObjectAsync(id, { recursive: true });
+                return;
+            }
+            for (const oid of plan.remove) {
+                await this.delForeignObjectAsync(oid);
+            }
+            this.log.warn(
+                `${plan.kept.length} state(s) of ${id} not deleted, because other adapters (e.g. history) have settings for them: ${plan.kept.join(', ')}. Delete them by hand if they are not needed anymore`,
+            );
+        } catch (e) {
+            this.log.warn(`Cannot delete ${id}: ${(e as Error).message}`);
         }
     }
 

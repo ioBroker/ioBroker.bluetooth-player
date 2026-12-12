@@ -243,6 +243,12 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (@GermanBluefox) Objects of a removed speaker or of switched off Music Assistant are not deleted if other adapters have settings for them (`common.custom`, e.g. history); a warning lists them
+- (@GermanBluefox) Roles: `outputDelay` is `level.timer`, `sendspin.connected` is `indicator`
+- (@GermanBluefox) The trace of the Sendspin messages comes with the log level "silly" instead of the environment variable `SENDSPIN_TRACE`
+
 ### 0.1.6 (2026-12-05)
 
 - (@GermanBluefox) Sendspin: playback works again after stop (active roles are kept when server/activate omits them) (#8)
@@ -266,18 +272,7 @@ shows what is installed.
 - (@GermanBluefox) Without a Bluetooth controller the log, the controller selection and "Check system" tell why, e.g. for an LXC container (Proxmox), which cannot use Bluetooth
 - (@GermanBluefox) The controller list of the settings is no longer empty when it is opened while the instance starts
 
-### 0.1.1 (2026-11-28)
-
-- (@GermanBluefox) Music Assistant (Sendspin): the end of a chunk with an early timestamp is no longer cut off (a short click)
-
-### 0.1.0 (2026-11-28)
-
-- (@GermanBluefox) Added announcements (state `announce`, `control.announce` and the message `announce`), e.g. for sayit: they play over the current playback, which continues afterwards
-- (@GermanBluefox) The check buttons show their result in a dialog with a copy button (admin 7.7.31 or newer)
-
-### 0.0.1 (2026-11-28)
-
-- (@GermanBluefox) Initial release: URL playback, Music Assistant (Sendspin), AirPlay, several speakers
+Older changes: [CHANGELOG_OLD.md](CHANGELOG_OLD.md)
 
 ## License
 
