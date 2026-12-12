@@ -1,5 +1,4 @@
 # Older changes
-
 ## 0.1.1 (2026-11-28)
 
 - (@GermanBluefox) Music Assistant (Sendspin): the end of a chunk with an early timestamp is no longer cut off (a short click)

@@ -243,7 +243,7 @@ shows what is installed.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.7 (2026-12-12)
 
 - (@GermanBluefox) Objects of a removed speaker or of switched off Music Assistant are not deleted if other adapters have settings for them (`common.custom`, e.g. history); a warning lists them
 - (@GermanBluefox) Roles: `outputDelay` is `level.timer`, `sendspin.connected` is `indicator`
